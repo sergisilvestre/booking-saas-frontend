@@ -7,7 +7,7 @@ import { useLocale } from "next-intl";
 type Lang = "ca" | "es" | "en";
 type Choice = "granted" | "denied" | null;
 
-const GTM_ID = "GTM-ND7K2342";
+const GTM_ID = "GTM-KLDLV3RT";
 const STORAGE_KEY = "cookie-consent";
 const CHANGE_EVENT = "cookie-consent-change";
 export const OPEN_EVENT = "open-cookie-settings";
