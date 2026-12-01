@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import "./globals.css";
 
+import { siteUrl } from "./seo";
 import CookieConsent from "@/components/CookieConsent";
 import { LoadingProvider } from "@/components/providers/LoadingProvider";
 import { ConfigOptionsProvider } from "@/components/providers/ConfigOptionsProvider";
@@ -19,7 +20,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Booking",
+  metadataBase: new URL(siteUrl),
+  title: { default: "Booking", template: "%s | Booking" },
   description: "Booking platform",
 };
 

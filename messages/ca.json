@@ -1,5 +1,8 @@
 {
     "home": {
+        "meta": {
+            "title": "Booking — Reserves en línia per al teu negoci"
+        },
         "header": {
             "features": "Funcionalitats",
             "howItWorks": "Com funciona",

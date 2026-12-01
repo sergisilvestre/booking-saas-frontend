@@ -1,5 +1,8 @@
 {
     "home": {
+        "meta": {
+            "title": "Booking — Online booking page for your business"
+        },
         "header": {
             "features": "Features",
             "howItWorks": "How it works",

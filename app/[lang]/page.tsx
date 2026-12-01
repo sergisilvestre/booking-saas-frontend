@@ -1,15 +1,32 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import UserTimezoneInitializer from "@/components/UserTimezoneInitializer";
 import PricingPlans from "@/components/public/PricingPlans";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
+import { alternatesFor, ogLocaleFor } from "../seo";
 
 type HomePageProps = {
   params: Promise<{
     lang: string;
   }>;
 };
+
+export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const { lang } = await params;
+  const t = await getTranslations({ locale: lang, namespace: "home" });
+  const title = t("meta.title");
+  const description = t("hero.description");
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: alternatesFor(lang),
+    openGraph: { type: "website", url: `/${lang}/`, siteName: "Booking", title, description, locale: ogLocaleFor(lang) },
+    twitter: { card: "summary", title, description },
+  };
+}
 
 export default async function HomePage({
   params,
