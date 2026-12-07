@@ -416,7 +416,10 @@
                     "invalidNotice": "L'antelació mínima ha de ser igual o superior a zero.",
                     "invalidAdvance": "L'antelació màxima ha de ser d'almenys un dia.",
                     "timezoneRequired": "Selecciona un fus horari."
-                }
+                },
+                "editTitle": "Editar tipus d'esdeveniment",
+                "submitEdit": "Desar canvis",
+                "saving": "Desant…"
             },
             "loadError": "No s'han pogut carregar els teus tipus d'esdeveniment.",
             "actionError": "No s'ha pogut completar l'acció.",
@@ -432,7 +435,8 @@
                 "description": "Si ja té reserves es desactivarà en lloc d'eliminar-se.",
                 "confirm": "Eliminar",
                 "cancel": "Conservar"
-            }
+            },
+            "edit": "Editar"
         },
         "availability": {
             "title": "Disponibilitat",

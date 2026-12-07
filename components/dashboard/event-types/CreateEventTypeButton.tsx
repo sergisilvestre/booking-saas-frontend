@@ -14,8 +14,26 @@ const CONFIG_OPTIONS_STORAGE_KEY = "config_options";
 const USER_STORAGE_KEY = "user";
 const DEFAULT_CURRENCY = "EUR";
 
+export type EditableEventType = {
+    id: string;
+    name: string;
+    slug: string;
+    description: string | null;
+    durationMinutes: number;
+    bufferBeforeMinutes: number;
+    bufferAfterMinutes: number;
+    minimumNoticeMinutes: number;
+    maximumDaysInAdvance: number;
+    priceAmount: number;
+    currency: string | null;
+    isActive: boolean;
+};
+
 type Props = {
     onCreated?: () => void;
+    /** When set, the dialog opens straight away to edit this event type. */
+    editing?: EditableEventType;
+    onClose?: () => void;
 };
 
 type ConfigOptionsResponse = {
@@ -91,29 +109,29 @@ function getPaymentsFeature(): boolean {
     }
 }
 
-export default function CreateEventTypeButton({ onCreated }: Props) {
+export default function CreateEventTypeButton({ onCreated, editing, onClose }: Props) {
     const t = useTranslations("dashboard.eventTypes.form");
     const tValidation = useTranslations("validation");
 
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState(Boolean(editing));
     const [hasPayments, setHasPayments] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
 
-    const [name, setName] = useState("");
-    const [slug, setSlug] = useState("");
-    const [description, setDescription] = useState("");
-    const [duration, setDuration] = useState(30);
-    const [bufferBefore, setBufferBefore] = useState(0);
-    const [bufferAfter, setBufferAfter] = useState(0);
-    const [minimumNotice, setMinimumNotice] = useState(0);
-    const [maximumDays, setMaximumDays] = useState(60);
+    const [name, setName] = useState(editing?.name ?? "");
+    const [slug, setSlug] = useState(editing?.slug ?? "");
+    const [description, setDescription] = useState(editing?.description ?? "");
+    const [duration, setDuration] = useState(editing?.durationMinutes ?? 30);
+    const [bufferBefore, setBufferBefore] = useState(editing?.bufferBeforeMinutes ?? 0);
+    const [bufferAfter, setBufferAfter] = useState(editing?.bufferAfterMinutes ?? 0);
+    const [minimumNotice, setMinimumNotice] = useState(editing?.minimumNoticeMinutes ?? 0);
+    const [maximumDays, setMaximumDays] = useState(editing?.maximumDaysInAdvance ?? 60);
 
     const [currencies, setCurrencies] = useState<CurrencyOption[]>([]);
     const [configurationLoaded, setConfigurationLoaded] = useState(false);
 
-    const [price, setPrice] = useState("");
-    const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
-    const [isActive, setIsActive] = useState(true);
+    const [price, setPrice] = useState(editing && editing.priceAmount > 0 ? String(editing.priceAmount / 100) : "");
+    const [currency, setCurrency] = useState(editing?.currency ?? DEFAULT_CURRENCY);
+    const [isActive, setIsActive] = useState(editing?.isActive ?? true);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
     useEffect(() => {
@@ -140,6 +158,12 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
 
             setCurrencies(availableCurrencies);
 
+            if (editing && editing.priceAmount > 0) {
+                const decimals =
+                    availableCurrencies.find((item) => item.value === editing.currency)?.decimals ?? 2;
+                setPrice(String(editing.priceAmount / 10 ** decimals));
+            }
+
             const preferredCurrency = (
                 data.default_currency ?? DEFAULT_CURRENCY
             ).toUpperCase();
@@ -161,7 +185,7 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
         } finally {
             setConfigurationLoaded(true);
         }
-    }, [open]);
+    }, [open, editing]);
 
     function getCurrencyDecimals(currencyCode: string): number {
         return currencies.find((item) => item.value === currencyCode)?.decimals ?? 2;
@@ -185,7 +209,8 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
 
     function handleNameChange(value: string) {
         setName(value);
-        setSlug(generateSlug(value));
+        // Keep the slug of an existing event type: changing it breaks public links.
+        if (!editing) setSlug(generateSlug(value));
         setErrors((current) => ({
             ...current,
             name: "",
@@ -276,23 +301,32 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
             bufferAfterMinutes: bufferAfter,
             minimumNoticeMinutes: minimumNotice,
             maximumDaysInAdvance: maximumDays,
-            priceAmount,
+            priceAmount: priceAmount ?? 0,
             currency: selectedCurrency,
             isActive,
         };
 
+        // Without the payments feature the form hides the price: keep the stored one.
+        if (editing && !hasPayments) {
+            delete (payload as Partial<typeof payload>).priceAmount;
+            delete (payload as Partial<typeof payload>).currency;
+        }
+
         setIsSaving(true);
 
         try {
-            const response = await apiFetch("organization/event-types", {
-                method: "POST",
+            const response = await apiFetch(
+                editing ? `organization/event-types/${editing.id}` : "organization/event-types",
+                {
+                method: editing ? "PUT" : "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify(payload),
                 showLoading: true,
                 organization: true,
-            });
+                },
+            );
 
             const data = await response.json().catch(() => null);
 
@@ -360,6 +394,7 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
 
         setOpen(false);
         setErrors({});
+        onClose?.();
     }
 
     const inputClass =
@@ -375,13 +410,15 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
 
     return (
         <>
-            <button
-                type="button"
-                onClick={() => setOpen(true)}
-                className="rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800"
-            >
-                {t("open")}
-            </button>
+            {!editing && (
+                <button
+                    type="button"
+                    onClick={() => setOpen(true)}
+                    className="rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800"
+                >
+                    {t("open")}
+                </button>
+            )}
 
             {open && (
                 <div
@@ -402,7 +439,7 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
                                     id="create-event-title"
                                     className="text-xl font-bold text-gray-900"
                                 >
-                                    {t("title")}
+                                    {editing ? t("editTitle") : t("title")}
                                 </h2>
                                 <p className="mt-1 text-sm text-gray-500">
                                     {t("description")}
@@ -700,7 +737,7 @@ export default function CreateEventTypeButton({ onCreated }: Props) {
                                     }
                                     className="rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
-                                    {isSaving ? "Saving..." : t("submit")}
+                                    {isSaving ? t("saving") : editing ? t("submitEdit") : t("submit")}
                                 </button>
                             </div>
                         </form>

@@ -416,7 +416,10 @@
                 "currenciesUnavailable": "No hay monedas disponibles.",
                 "cancel": "Cancelar",
                 "submit": "Crear tipo de evento",
-                "days": "{count, plural, one {# día} other {# días}}"
+                "days": "{count, plural, one {# día} other {# días}}",
+                "editTitle": "Editar tipo de evento",
+                "submitEdit": "Guardar cambios",
+                "saving": "Guardando…"
             },
             "loadError": "No se pudieron cargar tus tipos de evento.",
             "actionError": "No se pudo completar la acción.",
@@ -432,7 +435,8 @@
                 "description": "Si ya tiene reservas se desactivará en lugar de eliminarse.",
                 "confirm": "Eliminar",
                 "cancel": "Conservar"
-            }
+            },
+            "edit": "Editar"
         },
         "availability": {
             "title": "Disponibilidad",

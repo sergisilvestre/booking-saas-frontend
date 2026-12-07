@@ -417,7 +417,10 @@
                     "invalidNotice": "Minimum notice must be greater than or equal to zero.",
                     "invalidAdvance": "The maximum booking window must be at least one day.",
                     "timezoneRequired": "Select a time zone."
-                }
+                },
+                "editTitle": "Edit event type",
+                "submitEdit": "Save changes",
+                "saving": "Saving…"
             },
             "loadError": "Could not load your event types.",
             "actionError": "The action could not be completed.",
@@ -433,7 +436,8 @@
                 "description": "If it already has bookings it will be deactivated instead of deleted.",
                 "confirm": "Delete",
                 "cancel": "Keep"
-            }
+            },
+            "edit": "Edit"
         },
         "availability": {
             "title": "Availability",

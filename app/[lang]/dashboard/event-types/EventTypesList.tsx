@@ -4,22 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Clock, Tags } from "lucide-react";
 import { apiFetch } from "@/lib/api";
-import CreateEventTypeButton from "@/components/dashboard/event-types/CreateEventTypeButton";
+import CreateEventTypeButton, { type EditableEventType } from "@/components/dashboard/event-types/CreateEventTypeButton";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { EmptyState, ErrorNote } from "@/components/ui/DataTable";
 import { PageHeader } from "@/components/ui/PageHeader";
 
-type EventType = {
-    id: string;
-    name: string;
-    description: string | null;
-    durationMinutes: number;
-    priceAmount: number;
-    currency: string | null;
-    isActive: boolean;
-};
+type EventType = EditableEventType;
 
 export default function EventTypesList() {
     const t = useTranslations("dashboard.eventTypes");
@@ -27,6 +19,7 @@ export default function EventTypesList() {
     const [items, setItems] = useState<EventType[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [toDelete, setToDelete] = useState<EventType | null>(null);
+    const [toEdit, setToEdit] = useState<EventType | null>(null);
     const [busy, setBusy] = useState(false);
 
     const load = useCallback(async () => {
@@ -107,12 +100,22 @@ export default function EventTypesList() {
                                 <span className="font-medium text-gray-900">{price(item)}</span>
                             </div>
                             <div className="mt-auto flex justify-end gap-2 border-t border-gray-100 pt-4 mt-5">
+                                <Button variant="secondary" className="!px-3 !py-1.5" onClick={() => setToEdit(item)}>{t("edit")}</Button>
                                 <Button variant="secondary" className="!px-3 !py-1.5" onClick={() => toggle(item)}>{item.isActive ? t("deactivate") : t("activate")}</Button>
                                 <Button variant="ghost" className="!px-3 !py-1.5 text-red-600 hover:!bg-red-50" onClick={() => setToDelete(item)}>{t("delete")}</Button>
                             </div>
                         </article>
                     ))}
                 </div>
+            )}
+
+            {toEdit && (
+                <CreateEventTypeButton
+                    key={toEdit.id}
+                    editing={toEdit}
+                    onClose={() => setToEdit(null)}
+                    onCreated={load}
+                />
             )}
 
             {toDelete && (
