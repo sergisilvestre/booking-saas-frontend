@@ -626,7 +626,30 @@
             "plans": "Planes",
             "mostPopular": "Más popular",
             "month": "mes",
-            "upgrade": "Mejorar plan"
+            "upgrade": "Mejorar plan",
+            "loadError": "No se pudo cargar tu suscripción.",
+            "actionError": "No se pudo completar la acción.",
+            "state": {
+                "trial": "Prueba gratuita",
+                "active": "Activa",
+                "expired": "Caducada",
+                "inactive": "Inactiva"
+            },
+            "trialLeft": "Te {days, plural, one {queda # día} other {quedan # días}} de prueba gratuita.",
+            "renewsOn": "Se renueva el {date}.",
+            "endsOn": "Cancelada — acceso hasta el {date}.",
+            "expiredHint": "Elige un plan para seguir recibiendo reservas.",
+            "cancel": "Cancelar suscripción",
+            "resume": "Reanudar suscripción",
+            "switch": "Cambiar a este plan",
+            "redirecting": "Redirigiendo…",
+            "history": "Historial",
+            "cancelDialog": {
+                "title": "¿Cancelar tu suscripción?",
+                "description": "Mantienes el acceso hasta el final del periodo de facturación actual.",
+                "confirm": "Cancelar suscripción",
+                "keep": "Mantenerla"
+            }
         },
         "billing": {
             "title": "Facturación",

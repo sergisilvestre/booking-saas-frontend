@@ -43,7 +43,7 @@ const SUPPORTED_LANGUAGES = ["es", "ca", "en"];
 const groups = [
     { key: "main", items: ["dashboard", "calendar", "bookings"] },
     { key: "manage", items: ["eventTypes", "availability", "customers"] },
-    { key: "account", items: ["subscription", "billing", "settings"] },
+    { key: "account", items: ["subscription", "settings"] },
 ] as const;
 
 const hrefs: Record<string, string> = {

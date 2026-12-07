@@ -624,7 +624,30 @@
             "plans": "Plans",
             "mostPopular": "Most popular",
             "month": "month",
-            "upgrade": "Upgrade plan"
+            "upgrade": "Upgrade plan",
+            "loadError": "Could not load your subscription.",
+            "actionError": "The action could not be completed.",
+            "state": {
+                "trial": "Free trial",
+                "active": "Active",
+                "expired": "Expired",
+                "inactive": "Inactive"
+            },
+            "trialLeft": "{days, plural, one {# day} other {# days}} left in your free trial.",
+            "renewsOn": "Renews on {date}.",
+            "endsOn": "Cancelled — access until {date}.",
+            "expiredHint": "Choose a plan to keep taking bookings.",
+            "cancel": "Cancel subscription",
+            "resume": "Resume subscription",
+            "switch": "Switch to this plan",
+            "redirecting": "Redirecting…",
+            "history": "History",
+            "cancelDialog": {
+                "title": "Cancel your subscription?",
+                "description": "You keep access until the end of the current billing period.",
+                "confirm": "Cancel subscription",
+                "keep": "Keep it"
+            }
         },
         "billing": {
             "title": "Billing",

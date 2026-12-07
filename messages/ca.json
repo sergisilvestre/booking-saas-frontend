@@ -626,7 +626,30 @@
             "plans": "Plans",
             "mostPopular": "Més popular",
             "month": "mes",
-            "upgrade": "Millorar el pla"
+            "upgrade": "Millorar el pla",
+            "loadError": "No s'ha pogut carregar la teva subscripció.",
+            "actionError": "No s'ha pogut completar l'acció.",
+            "state": {
+                "trial": "Prova gratuïta",
+                "active": "Activa",
+                "expired": "Caducada",
+                "inactive": "Inactiva"
+            },
+            "trialLeft": "Et {days, plural, one {queda # dia} other {queden # dies}} de prova gratuïta.",
+            "renewsOn": "Es renova el {date}.",
+            "endsOn": "Cancel·lada — accés fins al {date}.",
+            "expiredHint": "Tria un pla per continuar rebent reserves.",
+            "cancel": "Cancel·lar subscripció",
+            "resume": "Reprendre subscripció",
+            "switch": "Canviar a aquest pla",
+            "redirecting": "Redirigint…",
+            "history": "Historial",
+            "cancelDialog": {
+                "title": "Cancel·lar la teva subscripció?",
+                "description": "Mantens l'accés fins al final del període de facturació actual.",
+                "confirm": "Cancel·lar subscripció",
+                "keep": "Mantenir-la"
+            }
         },
         "billing": {
             "title": "Facturació",
