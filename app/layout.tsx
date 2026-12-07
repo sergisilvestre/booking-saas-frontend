@@ -9,6 +9,7 @@ import CookieConsent from "@/components/CookieConsent";
 import { LoadingProvider } from "@/components/providers/LoadingProvider";
 import { ConfigOptionsProvider } from "@/components/providers/ConfigOptionsProvider";
 
+import ErrorReporter from "./error-reporter";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -52,6 +53,7 @@ export default async function LangLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <ErrorReporter />
         <NextIntlClientProvider
           key={lang}
           locale={lang}

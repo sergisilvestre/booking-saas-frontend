@@ -79,6 +79,19 @@ function GoogleCallbackPageContent() {
 
                 localStorage.setItem("token", data.token);
 
+                // Super admins go straight to the platform backoffice.
+                const meResponse = await apiFetch("auth/me");
+
+                if (meResponse.ok) {
+                    const me: { role?: string } =
+                        await meResponse.json();
+
+                    if (me.role === "super-admin") {
+                        router.replace("/admin");
+                        return;
+                    }
+                }
+
                 const config = getConfigOptions();
 
                 const language =

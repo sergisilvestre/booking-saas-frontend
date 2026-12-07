@@ -22,5 +22,22 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Landing animations */
+@keyframes float-y { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+@keyframes aurora { 0%,100% { transform: translate(0,0) scale(1) } 33% { transform: translate(40px,-30px) scale(1.15) } 66% { transform: translate(-30px,20px) scale(0.95) } }
+@keyframes gradient-x { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(2.2); opacity: 0 } }
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-y 9s ease-in-out infinite; animation-delay: -3s; }
+.animate-aurora { animation: aurora 16s ease-in-out infinite; }
+.animate-aurora-slow { animation: aurora 24s ease-in-out infinite reverse; }
+.animate-gradient-x { background-size: 200% 200%; animation: gradient-x 6s ease infinite; }
+.animate-rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.animate-ping-soft { animation: ping-soft 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,.animate-float-slow,.animate-aurora,.animate-aurora-slow,.animate-gradient-x,.animate-rise,.animate-ping-soft { animation: none; }
 }

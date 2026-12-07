@@ -47,7 +47,7 @@ export default function LoginPage() {
 
     if (checkingAuth) {
         return (
-            <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+            <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-violet-50 flex items-center justify-center px-4">
                 <p className="text-sm text-gray-500">
                     Checking session...
                 </p>
@@ -56,10 +56,10 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-violet-50 flex items-center justify-center px-4">
             <div className="w-full max-w-md">
                 <div className="mb-8 text-center">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-black text-white">
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
                         <span className="text-lg font-bold">B</span>
                     </div>
 
@@ -72,7 +72,7 @@ export default function LoginPage() {
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+                <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xl shadow-indigo-500/5">
                     <LoginForm />
                 </div>
 

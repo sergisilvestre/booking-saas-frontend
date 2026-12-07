@@ -2,6 +2,7 @@ export type OnboardingUser = {
   role?: string;
   /** Permission slugs of the user's role (e.g. "bookings.view"). */
   permissions?: string[];
+  is_super_admin?: boolean;
   email_verified?: boolean;
   onboarding?: {
     status?: string;
