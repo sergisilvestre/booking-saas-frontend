@@ -445,7 +445,11 @@
             "exceptions": {
                 "title": "Exceptions",
                 "subtitle": "Add days when your availability is different.",
-                "empty": "No exceptions configured."
+                "empty": "No exceptions configured.",
+                "date": "Date",
+                "allDay": "Closed all day",
+                "reason": "Reason (optional)",
+                "closedAllDay": "Closed all day"
             },
             "days": {
                 "monday": "Monday",
@@ -460,7 +464,22 @@
             "actions": {
                 "add": "Add schedule",
                 "edit": "Edit",
-                "addException": "Add exception"
+                "addException": "Add exception",
+                "addRange": "Add hours",
+                "removeRange": "Remove hours",
+                "removeException": "Remove exception",
+                "save": "Save changes",
+                "discard": "Discard"
+            },
+            "loadError": "Could not load your availability.",
+            "saveError": "The change could not be saved.",
+            "from": "From",
+            "to": "To",
+            "unsaved": "You have unsaved changes.",
+            "saved": "Schedule saved.",
+            "validation": {
+                "invalidRange": "Each range needs an end time after its start time.",
+                "overlap": "Time ranges on the same day cannot overlap."
             }
         },
         "customers": {

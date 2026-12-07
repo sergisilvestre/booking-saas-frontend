@@ -444,7 +444,11 @@
             "exceptions": {
                 "title": "Excepcions",
                 "subtitle": "Afegeix dies en què la teva disponibilitat sigui diferent.",
-                "empty": "No hi ha excepcions configurades."
+                "empty": "No hi ha excepcions configurades.",
+                "date": "Data",
+                "allDay": "Tancat tot el dia",
+                "reason": "Motiu (opcional)",
+                "closedAllDay": "Tancat tot el dia"
             },
             "days": {
                 "monday": "Dilluns",
@@ -459,7 +463,22 @@
             "actions": {
                 "add": "Afegir horari",
                 "edit": "Editar",
-                "addException": "Afegir excepció"
+                "addException": "Afegir excepció",
+                "addRange": "Afegir horari",
+                "removeRange": "Treure horari",
+                "removeException": "Treure excepció",
+                "save": "Desar canvis",
+                "discard": "Descartar"
+            },
+            "loadError": "No s'ha pogut carregar la teva disponibilitat.",
+            "saveError": "No s'ha pogut desar el canvi.",
+            "from": "Des de",
+            "to": "Fins a",
+            "unsaved": "Tens canvis sense desar.",
+            "saved": "Horari desat.",
+            "validation": {
+                "invalidRange": "Cada tram necessita una hora de fi posterior a la d'inici.",
+                "overlap": "Els trams d'un mateix dia no es poden solapar."
             }
         },
         "customers": {

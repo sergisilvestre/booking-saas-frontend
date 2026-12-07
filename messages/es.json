@@ -444,7 +444,11 @@
             "exceptions": {
                 "title": "Excepciones",
                 "subtitle": "Añade días en los que tu disponibilidad sea diferente.",
-                "empty": "No hay excepciones configuradas."
+                "empty": "No hay excepciones configuradas.",
+                "date": "Fecha",
+                "allDay": "Cerrado todo el día",
+                "reason": "Motivo (opcional)",
+                "closedAllDay": "Cerrado todo el día"
             },
             "days": {
                 "monday": "Lunes",
@@ -459,7 +463,22 @@
             "actions": {
                 "add": "Añadir horario",
                 "edit": "Editar",
-                "addException": "Añadir excepción"
+                "addException": "Añadir excepción",
+                "addRange": "Añadir horario",
+                "removeRange": "Quitar horario",
+                "removeException": "Quitar excepción",
+                "save": "Guardar cambios",
+                "discard": "Descartar"
+            },
+            "loadError": "No se pudo cargar tu disponibilidad.",
+            "saveError": "No se pudo guardar el cambio.",
+            "from": "Desde",
+            "to": "Hasta",
+            "unsaved": "Tienes cambios sin guardar.",
+            "saved": "Horario guardado.",
+            "validation": {
+                "invalidRange": "Cada tramo necesita una hora de fin posterior a la de inicio.",
+                "overlap": "Los tramos de un mismo día no pueden solaparse."
             }
         },
         "customers": {
