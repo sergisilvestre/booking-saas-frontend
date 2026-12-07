@@ -4,6 +4,7 @@
             "features": "Funcionalidades",
             "howItWorks": "Cómo funciona",
             "pricing": "Precios",
+            "faq": "Preguntas",
             "login": "Iniciar sesión",
             "register": "Crear cuenta"
         },
@@ -16,7 +17,8 @@
             "discover": "Descubre cómo funciona",
             "note": "Sin tarjeta de crédito · Configuración en minutos",
             "noCreditCard": "No necesitas tarjeta de crédito",
-            "setup": "Configúralo en pocos minutos"
+            "setup": "Configúralo en pocos minutos",
+            "cancelAnytime": "Cancela cuando quieras"
         },
         "dashboard": {
             "dashboard": "Dashboard",
@@ -85,6 +87,36 @@
             "startFree": "Empezar gratis",
             "startNow": "Empezar ahora"
         },
+        "seo": {
+            "title": "Booking: sistema de reservas online para tu negocio",
+            "description": "Gestiona reservas, disponibilidad y clientes desde un solo lugar. Crea tu cuenta gratis y empieza a recibir reservas hoy."
+        },
+        "faq": {
+            "title": "Preguntas frecuentes",
+            "description": "Lo básico para empezar con tu sistema de reservas.",
+            "items": [
+                {
+                    "question": "¿Cómo reservan mis clientes?",
+                    "answer": "Tus clientes eligen servicio, día y hora desde tu página de reservas, y tú ves cada reserva en tu panel."
+                },
+                {
+                    "question": "¿Cómo configuro mi disponibilidad?",
+                    "answer": "Defines tus horarios y las excepciones (vacaciones, festivos) y solo se ofrecen los huecos libres."
+                },
+                {
+                    "question": "¿Está disponible en varios idiomas?",
+                    "answer": "Sí, la plataforma está disponible en español, catalán e inglés."
+                },
+                {
+                    "question": "¿Qué incluye cada plan?",
+                    "answer": "En la sección de precios ves lo que incluye cada tarifa antes de decidir."
+                },
+                {
+                    "question": "¿Cuánto tarda empezar?",
+                    "answer": "Crea tu cuenta gratis y configura tu sistema de reservas en cuestión de minutos."
+                }
+            ]
+        },
         "cta": {
             "title": "Empieza a recibir reservas hoy",
             "description": "Crea tu cuenta y configura tu sistema de reservas en cuestión de minutos.",
@@ -94,7 +126,40 @@
             "copyright": "© 2026 Booking. Todos los derechos reservados.",
             "privacy": "Privacidad",
             "terms": "Términos"
-        }
+        },
+        "problem": {
+            "eyebrow": "El problema",
+            "title": "Tu agenda no debería depender de WhatsApp",
+            "description": "Cada reserva a mano te quita tiempo y te cuesta clientes.",
+            "items": {
+                "calls": {
+                    "before": "Llamadas y mensajes a todas horas",
+                    "after": "Tus clientes reservan solos, 24/7"
+                },
+                "noshows": {
+                    "before": "Citas olvidadas y huecos vacíos",
+                    "after": "Agenda ordenada y sin solapamientos"
+                },
+                "chaos": {
+                    "before": "Libreta, Excel y notas sueltas",
+                    "after": "Todo en un solo panel, desde el móvil"
+                }
+            }
+        },
+        "sectors": {
+            "eyebrow": "Para tu negocio",
+            "title": "Hecho para negocios que viven de las citas",
+            "description": "Si trabajas con citas, funciona para ti.",
+            "items": {
+                "beauty": "Peluquerías y estética",
+                "health": "Fisioterapia y salud",
+                "coaching": "Coaching y consultoría",
+                "fitness": "Entrenadores personales",
+                "education": "Clases y tutorías",
+                "other": "Y cualquier servicio con cita"
+            }
+        },
+        "stickyCta": "Crear cuenta gratis"
     },
     "register": {
         "title": "Crea tu cuenta",
@@ -197,7 +262,16 @@
             "team": "Equipo",
             "settings": "Configuración",
             "subscription": "Suscripción",
-            "billing": "Facturación"
+            "billing": "Facturación",
+            "adminPanel": "Panel de administración",
+            "groups": {
+                "main": "General",
+                "manage": "Gestión",
+                "account": "Cuenta"
+            },
+            "label": "Navegación principal",
+            "openMenu": "Abrir menú",
+            "closeMenu": "Cerrar menú"
         },
         "calendar": {
             "title": "Calendario",
@@ -261,6 +335,38 @@
             "empty": {
                 "title": "No hay reservas",
                 "description": "Las reservas aparecerán aquí cuando tus clientes hagan una."
+            },
+            "allStatuses": "Todos los estados",
+            "loadError": "No se pudieron cargar tus reservas.",
+            "actionError": "No se pudo completar la acción.",
+            "actions": {
+                "confirm": "Confirmar",
+                "complete": "Completar",
+                "cancel": "Cancelar"
+            },
+            "pagination": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+                "results": "resultados"
+            },
+            "dialog": {
+                "back": "Volver",
+                "reason": "Motivo (opcional)",
+                "confirm": {
+                    "title": "Confirmar reserva",
+                    "description": "El cliente verá esta reserva como confirmada.",
+                    "confirm": "Confirmar"
+                },
+                "complete": {
+                    "title": "Marcar como completada",
+                    "description": "Úsalo cuando la cita ya se haya realizado.",
+                    "confirm": "Marcar completada"
+                },
+                "cancel": {
+                    "title": "Cancelar reserva",
+                    "description": "Se liberará el hueco. No se puede deshacer.",
+                    "confirm": "Cancelar reserva"
+                }
             }
         },
         "eventTypes": {
@@ -311,6 +417,21 @@
                 "cancel": "Cancelar",
                 "submit": "Crear tipo de evento",
                 "days": "{count, plural, one {# día} other {# días}}"
+            },
+            "loadError": "No se pudieron cargar tus tipos de evento.",
+            "actionError": "No se pudo completar la acción.",
+            "free": "Gratis",
+            "active": "Activo",
+            "inactive": "Inactivo",
+            "minutes": "{count} min",
+            "activate": "Activar",
+            "deactivate": "Desactivar",
+            "delete": "Eliminar",
+            "deleteDialog": {
+                "title": "¿Eliminar \"{name}\"?",
+                "description": "Si ya tiene reservas se desactivará en lugar de eliminarse.",
+                "confirm": "Eliminar",
+                "cancel": "Conservar"
             }
         },
         "availability": {
@@ -490,6 +611,51 @@
                 "title": "No hay facturas",
                 "description": "Todavía no tienes ninguna factura."
             }
+        },
+        "home": {
+            "stats": {
+                "today": "Hoy",
+                "todayNote": "Reservas de hoy",
+                "next7Days": "Próximos 7 días",
+                "next7DaysNote": "Reservas próximas",
+                "pending": "Pendientes",
+                "pendingNote": "Esperando confirmación",
+                "customers": "Clientes",
+                "customersNote": "Total de clientes",
+                "activeEventTypes": "Tipos de evento",
+                "activeEventTypesNote": "Activos en tu página de reservas",
+                "revenue": "Ingresos del mes",
+                "revenueNote": "Pagos completados"
+            },
+            "upcoming": {
+                "title": "Próximas reservas",
+                "subtitle": "Tus próximas citas",
+                "empty": "Aún no hay reservas próximas.",
+                "viewAll": "Ver todas",
+                "unknownCustomer": "Cliente"
+            },
+            "status": {
+                "pending": "Pendiente",
+                "confirmed": "Confirmada",
+                "cancelled": "Cancelada",
+                "completed": "Completada",
+                "no_show": "No presentado"
+            },
+            "billing": {
+                "trial": "Prueba gratuita: {days, plural, one {# día} other {# días}} restantes",
+                "trialCta": "Elegir plan",
+                "expired": "Tu suscripción ha caducado",
+                "expiredCta": "Renovar",
+                "active": "Plan: {plan}"
+            },
+            "quick": {
+                "title": "Acciones rápidas",
+                "newEventType": "Crear un tipo de evento",
+                "availability": "Configurar disponibilidad",
+                "calendar": "Abrir calendario"
+            },
+            "loadError": "No se pudo cargar tu panel.",
+            "retry": "Reintentar"
         }
     },
     "validation": {

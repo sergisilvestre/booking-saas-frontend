@@ -4,6 +4,7 @@
             "features": "Features",
             "howItWorks": "How it works",
             "pricing": "Pricing",
+            "faq": "FAQ",
             "login": "Sign in",
             "createAccount": "Create account",
             "register": "Create account"
@@ -17,7 +18,8 @@
             "createAccount": "Create your free account",
             "discover": "Discover how it works",
             "noCreditCard": "No credit card required",
-            "setup": "Setup in minutes"
+            "setup": "Setup in minutes",
+            "cancelAnytime": "Cancel anytime"
         },
         "dashboard": {
             "dashboard": "Dashboard",
@@ -86,6 +88,36 @@
             "startFree": "Start for free",
             "startNow": "Get started"
         },
+        "seo": {
+            "title": "Booking: online booking system for your business",
+            "description": "Manage bookings, availability and customers in one place. Create your free account and start taking bookings today."
+        },
+        "faq": {
+            "title": "Frequently asked questions",
+            "description": "The basics to get started with your booking system.",
+            "items": [
+                {
+                    "question": "How do my customers book?",
+                    "answer": "Your customers pick a service, day and time from your booking page, and you see every booking in your dashboard."
+                },
+                {
+                    "question": "How do I set my availability?",
+                    "answer": "You define your hours and exceptions (holidays, days off) and only free slots are offered."
+                },
+                {
+                    "question": "Is it available in several languages?",
+                    "answer": "Yes, the platform is available in Spanish, Catalan and English."
+                },
+                {
+                    "question": "What does each plan include?",
+                    "answer": "In the pricing section you can see what each plan includes before you decide."
+                },
+                {
+                    "question": "How long does it take to start?",
+                    "answer": "Create your free account and set up your booking system in a few minutes."
+                }
+            ]
+        },
         "cta": {
             "title": "Start receiving bookings today",
             "description": "Create your account and set up your booking system in just a few minutes.",
@@ -95,7 +127,40 @@
             "copyright": "© 2026 Booking. All rights reserved.",
             "privacy": "Privacy",
             "terms": "Terms"
-        }
+        },
+        "problem": {
+            "eyebrow": "The problem",
+            "title": "Your calendar shouldn't depend on WhatsApp",
+            "description": "Every manual booking costs you time and customers.",
+            "items": {
+                "calls": {
+                    "before": "Calls and messages at all hours",
+                    "after": "Customers book on their own, 24/7"
+                },
+                "noshows": {
+                    "before": "Forgotten appointments and empty slots",
+                    "after": "A tidy calendar with no overlaps"
+                },
+                "chaos": {
+                    "before": "Notebooks, spreadsheets and loose notes",
+                    "after": "Everything in one dashboard, from your phone"
+                }
+            }
+        },
+        "sectors": {
+            "eyebrow": "For your business",
+            "title": "Built for businesses that run on appointments",
+            "description": "If you work by appointment, it works for you.",
+            "items": {
+                "beauty": "Hair and beauty salons",
+                "health": "Physio and health",
+                "coaching": "Coaching and consulting",
+                "fitness": "Personal trainers",
+                "education": "Classes and tutoring",
+                "other": "Any service with appointments"
+            }
+        },
+        "stickyCta": "Create free account"
     },
     "register": {
         "title": "Create your account",
@@ -203,7 +268,16 @@
             "team": "Team",
             "settings": "Settings",
             "subscription": "Subscription",
-            "billing": "Billing"
+            "billing": "Billing",
+            "adminPanel": "Admin panel",
+            "groups": {
+                "main": "Overview",
+                "manage": "Manage",
+                "account": "Account"
+            },
+            "label": "Main navigation",
+            "openMenu": "Open menu",
+            "closeMenu": "Close menu"
         },
         "calendar": {
             "title": "Calendar",
@@ -267,6 +341,38 @@
             "empty": {
                 "title": "No bookings",
                 "description": "Bookings will appear here when your customers make one."
+            },
+            "allStatuses": "All statuses",
+            "loadError": "Could not load your bookings.",
+            "actionError": "The action could not be completed.",
+            "actions": {
+                "confirm": "Confirm",
+                "complete": "Complete",
+                "cancel": "Cancel"
+            },
+            "pagination": {
+                "previous": "Previous",
+                "next": "Next",
+                "results": "results"
+            },
+            "dialog": {
+                "back": "Back",
+                "reason": "Reason (optional)",
+                "confirm": {
+                    "title": "Confirm booking",
+                    "description": "The customer will see this booking as confirmed.",
+                    "confirm": "Confirm"
+                },
+                "complete": {
+                    "title": "Mark as completed",
+                    "description": "Use this once the appointment has taken place.",
+                    "confirm": "Mark completed"
+                },
+                "cancel": {
+                    "title": "Cancel booking",
+                    "description": "The slot will be released. This cannot be undone.",
+                    "confirm": "Cancel booking"
+                }
             }
         },
         "eventTypes": {
@@ -312,6 +418,21 @@
                     "invalidAdvance": "The maximum booking window must be at least one day.",
                     "timezoneRequired": "Select a time zone."
                 }
+            },
+            "loadError": "Could not load your event types.",
+            "actionError": "The action could not be completed.",
+            "free": "Free",
+            "active": "Active",
+            "inactive": "Inactive",
+            "minutes": "{count} min",
+            "activate": "Activate",
+            "deactivate": "Deactivate",
+            "delete": "Delete",
+            "deleteDialog": {
+                "title": "Delete \"{name}\"?",
+                "description": "If it already has bookings it will be deactivated instead of deleted.",
+                "confirm": "Delete",
+                "cancel": "Keep"
             }
         },
         "availability": {
@@ -488,6 +609,51 @@
                 "title": "No invoices",
                 "description": "You don't have any invoices yet."
             }
+        },
+        "home": {
+            "stats": {
+                "today": "Today",
+                "todayNote": "Bookings today",
+                "next7Days": "Next 7 days",
+                "next7DaysNote": "Upcoming bookings",
+                "pending": "Pending",
+                "pendingNote": "Waiting for confirmation",
+                "customers": "Customers",
+                "customersNote": "Total customers",
+                "activeEventTypes": "Event types",
+                "activeEventTypesNote": "Active on your booking page",
+                "revenue": "Revenue this month",
+                "revenueNote": "Completed payments"
+            },
+            "upcoming": {
+                "title": "Upcoming bookings",
+                "subtitle": "Your next appointments",
+                "empty": "No upcoming bookings yet.",
+                "viewAll": "View all",
+                "unknownCustomer": "Customer"
+            },
+            "status": {
+                "pending": "Pending",
+                "confirmed": "Confirmed",
+                "cancelled": "Cancelled",
+                "completed": "Completed",
+                "no_show": "No show"
+            },
+            "billing": {
+                "trial": "Free trial: {days, plural, one {# day} other {# days}} left",
+                "trialCta": "Choose a plan",
+                "expired": "Your subscription has expired",
+                "expiredCta": "Renew",
+                "active": "Plan: {plan}"
+            },
+            "quick": {
+                "title": "Quick actions",
+                "newEventType": "Create an event type",
+                "availability": "Set your availability",
+                "calendar": "Open calendar"
+            },
+            "loadError": "Could not load your dashboard.",
+            "retry": "Retry"
         }
     },
     "validation": {

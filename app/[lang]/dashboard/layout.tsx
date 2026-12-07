@@ -26,11 +26,11 @@ export default async function DashboardLayout({
     return (
         <CurrentUserProvider>
             <OnboardingGuard lang={lang}>
-                <div className="min-h-screen bg-gray-50">
+                <div className="min-h-screen bg-gray-50 text-gray-900 antialiased">
                     <Sidebar lang={lang} />
 
-                    <div className="pl-64">
-                        <header className="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-8">
+                    <div className="pt-14 lg:pl-64 lg:pt-0">
+                        <header className="hidden h-16 items-center justify-between border-b border-gray-200 bg-white px-8 lg:flex">
                             <h1 className="text-lg font-semibold text-gray-900">
                                 {t("header.title")}
                             </h1>
@@ -40,7 +40,7 @@ export default async function DashboardLayout({
                             </div>
                         </header>
 
-                        <main className="p-8">
+                        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:p-8">
                             <SettingsWarnings />
                             {children}
                         </main>
