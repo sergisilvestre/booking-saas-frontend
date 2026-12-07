@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { USER_LANGUAGE_STORAGE_KEY } from "@/lib/storage-keys";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
     Activity,
     BarChart3,
+    ArrowLeft,
     Building2,
     CreditCard,
     LayoutDashboard,
+    ArrowLeftRight,
     LogOut,
     Menu,
     Tags,
@@ -77,6 +80,12 @@ export default function DashboardSidebar() {
         }
     };
 
+    const goToApp = () => {
+        const stored = localStorage.getItem(USER_LANGUAGE_STORAGE_KEY);
+        const lang = stored && ["es", "ca", "en"].includes(stored) ? stored : "es";
+        router.push(`/${lang}/dashboard`);
+    };
+
     const brand = (
         <Link href="/admin" className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-lg bg-gray-900 text-sm font-bold text-white">
@@ -93,6 +102,13 @@ export default function DashboardSidebar() {
 
     const nav = (
         <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4" aria-label="Admin">
+            <Link
+                href="/en/dashboard/settings"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+            >
+                <ArrowLeft className="size-4 shrink-0" />
+                Back to app
+            </Link>
             {sections.map((section) => (
                 <div key={section.title}>
                     <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
@@ -131,7 +147,15 @@ export default function DashboardSidebar() {
     );
 
     const logout = (
-        <div className="border-t border-gray-200 p-3">
+        <div className="space-y-1 border-t border-gray-200 p-3">
+            <button
+                type="button"
+                onClick={goToApp}
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+            >
+                <ArrowLeftRight className="size-4 shrink-0 text-gray-400" />
+                Back to app
+            </button>
             <button
                 type="button"
                 onClick={handleLogout}

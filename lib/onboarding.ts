@@ -1,5 +1,6 @@
 export type OnboardingUser = {
   role?: string;
+  is_super_admin?: boolean;
   email_verified?: boolean;
   onboarding?: {
     status?: string;

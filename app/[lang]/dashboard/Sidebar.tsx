@@ -164,13 +164,13 @@ export default function Sidebar({ lang: initialLang }: Props) {
 
     const footer = (
         <>
-            {user?.role === "super-admin" && (
+            {(user?.is_super_admin || user?.role === "super-admin") && (
                 <div className="border-t border-gray-200 p-3">
                     <Link
                         href="/admin"
-                        className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+                        className="flex items-center gap-3 rounded-lg bg-gray-900 px-3 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-gray-800"
                     >
-                        <ShieldCheck className="size-4 shrink-0 text-gray-400" />
+                        <ShieldCheck className="size-4 shrink-0" />
                         <span>{t("adminPanel")}</span>
                     </Link>
                 </div>
