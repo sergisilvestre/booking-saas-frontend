@@ -492,15 +492,32 @@
                     "email": "Email",
                     "phone": "Teléfono",
                     "bookings": "Reservas",
-                    "createdAt": "Creado"
+                    "createdAt": "Creado",
+                    "lastBooking": "Última reserva"
                 }
             },
             "actions": {
-                "add": "Añadir cliente"
+                "add": "Añadir cliente",
+                "edit": "Editar"
             },
             "empty": {
                 "title": "No hay clientes todavía",
                 "description": "Los clientes aparecerán aquí cuando realicen una reserva."
+            },
+            "loadError": "No se pudieron cargar tus clientes.",
+            "search": "Buscar por nombre, correo o teléfono…",
+            "emptySearch": "Ningún cliente coincide con tu búsqueda.",
+            "pagination": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+                "results": "resultados"
+            },
+            "form": {
+                "addTitle": "Añadir cliente",
+                "editTitle": "Editar cliente",
+                "save": "Guardar",
+                "cancel": "Cancelar",
+                "error": "No se pudo guardar el cliente."
             }
         },
         "settings": {

@@ -492,15 +492,32 @@
                     "email": "Email",
                     "phone": "Telèfon",
                     "bookings": "Reserves",
-                    "createdAt": "Creat"
+                    "createdAt": "Creat",
+                    "lastBooking": "Última reserva"
                 }
             },
             "actions": {
-                "add": "Afegir client"
+                "add": "Afegir client",
+                "edit": "Editar"
             },
             "empty": {
                 "title": "Encara no hi ha clients",
                 "description": "Els clients apareixeran aquí quan facin una reserva."
+            },
+            "loadError": "No s'han pogut carregar els teus clients.",
+            "search": "Cerca per nom, correu o telèfon…",
+            "emptySearch": "Cap client coincideix amb la teva cerca.",
+            "pagination": {
+                "previous": "Anterior",
+                "next": "Següent",
+                "results": "resultats"
+            },
+            "form": {
+                "addTitle": "Afegir client",
+                "editTitle": "Editar client",
+                "save": "Desar",
+                "cancel": "Cancel·lar",
+                "error": "No s'ha pogut desar el client."
             }
         },
         "settings": {

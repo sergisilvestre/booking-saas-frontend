@@ -493,15 +493,32 @@
                     "email": "Email",
                     "phone": "Phone",
                     "bookings": "Bookings",
-                    "createdAt": "Created"
+                    "createdAt": "Created",
+                    "lastBooking": "Last booking"
                 }
             },
             "actions": {
-                "add": "Add customer"
+                "add": "Add customer",
+                "edit": "Edit"
             },
             "empty": {
                 "title": "No customers yet",
                 "description": "Customers will appear here when they make a booking."
+            },
+            "loadError": "Could not load your customers.",
+            "search": "Search by name, email or phone…",
+            "emptySearch": "No customers match your search.",
+            "pagination": {
+                "previous": "Previous",
+                "next": "Next",
+                "results": "results"
+            },
+            "form": {
+                "addTitle": "Add customer",
+                "editTitle": "Edit customer",
+                "save": "Save",
+                "cancel": "Cancel",
+                "error": "The customer could not be saved."
             }
         },
         "settings": {
