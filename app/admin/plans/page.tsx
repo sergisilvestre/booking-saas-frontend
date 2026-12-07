@@ -1,9 +1,12 @@
 "use client";
 
-import { Check, Users } from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Badge, PageHeader, btnGhost } from "@/components/admin/ui";
 import { adminFetch, money } from "@/lib/adminFetch";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { ErrorNote } from "@/components/ui/DataTable";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 type Plan = {
   id: string;
@@ -43,44 +46,44 @@ export default function PlansPage() {
 
   return (
     <div>
-      <PageHeader title="Plans" subtitle="Prices and Stripe ids come from the seeder. Hide a plan to remove it from the pricing page." />
-      {error && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      <PageHeader
+        title="Plans"
+        description="Prices and Stripe ids are defined in the seeder. Here you can turn a plan on or off on the pricing page."
+      />
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {!plans && !error && Array.from({ length: 2 }, (_, i) => <div key={i} className="h-96 animate-pulse rounded-2xl bg-gray-100" />)}
+      {error && <ErrorNote>{error}</ErrorNote>}
+      {!plans && !error && (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((i) => <div key={i} className="h-72 animate-pulse rounded-2xl bg-gray-100" />)}
+        </div>
+      )}
+
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {plans?.map((plan) => (
-          <div
-            key={plan.id}
-            className={`flex flex-col rounded-2xl border bg-white p-6 shadow-sm transition hover:shadow-md ${plan.isActive ? "border-gray-200" : "border-dashed border-gray-300 opacity-75"}`}
-          >
-            <div className="flex items-center justify-between gap-3">
+          <div key={plan.id} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:shadow-md">
+            <div className="flex items-start justify-between gap-3">
               <h2 className="text-lg font-semibold text-gray-900">{plan.name}</h2>
               <Badge tone={plan.isActive ? "green" : "gray"}>{plan.isActive ? "Active" : "Hidden"}</Badge>
             </div>
-            <p className="mt-1 min-h-10 text-sm text-gray-500">{plan.description}</p>
-            <p className="mt-4 text-4xl font-semibold tracking-tight text-gray-900">
+            <p className="mt-1 text-sm text-gray-500">{plan.description}</p>
+            <p className="mt-4 text-3xl font-semibold text-gray-900">
               {money(plan.price, plan.currency)}
-              <span className="text-sm font-normal text-gray-500"> / {plan.interval === "year" ? "year" : "month"}</span>
+              <span className="text-sm font-normal text-gray-500">/{plan.interval === "year" ? "yr" : "mo"}</span>
             </p>
-            <ul className="mt-5 flex-1 space-y-2.5">
+            <ul className="mt-4 flex-1 space-y-2">
               {plan.features.map((f) => (
-                <li key={f.name} className="flex items-center gap-2.5 text-sm text-gray-700">
-                  <span className="flex size-5 items-center justify-center rounded-full bg-emerald-50">
-                    <Check className="size-3 text-emerald-600" />
-                  </span>
+                <li key={f.name} className="flex items-center gap-2 text-sm text-gray-700">
+                  <Check className="h-4 w-4 text-green-600" />
                   {f.name}
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex items-center justify-between border-t border-gray-100 pt-4">
-              <span className="flex items-center gap-1.5 text-sm text-gray-500">
-                <Users className="size-4" />
-                {plan.subscribers}
+            <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4 text-sm">
+              <span className="text-gray-500">
+                {plan.subscribers} subscriber{plan.subscribers === 1 ? "" : "s"}
                 {plan.stripePriceId ? "" : " · not in Stripe"}
               </span>
-              <button type="button" onClick={() => toggle(plan)} className={btnGhost}>
-                {plan.isActive ? "Hide" : "Activate"}
-              </button>
+              <Button onClick={() => toggle(plan)}>{plan.isActive ? "Hide" : "Activate"}</Button>
             </div>
           </div>
         ))}

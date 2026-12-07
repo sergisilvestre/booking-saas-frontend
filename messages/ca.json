@@ -273,7 +273,15 @@
             "settings": "Configuració",
             "subscription": "Subscripció",
             "billing": "Facturació",
-            "adminPanel": "Panell d'administració"
+            "adminPanel": "Panell d'administració",
+            "groups": {
+                "main": "General",
+                "manage": "Gestió",
+                "account": "Compte"
+            },
+            "label": "Navegació principal",
+            "openMenu": "Obrir menú",
+            "closeMenu": "Tancar menú"
         },
         "calendar": {
             "title": "Calendari",
@@ -337,6 +345,38 @@
             "empty": {
                 "title": "No hi ha reserves",
                 "description": "Les reserves apareixeran aquí quan els teus clients en facin una."
+            },
+            "allStatuses": "Tots els estats",
+            "loadError": "No s'han pogut carregar les teves reserves.",
+            "actionError": "No s'ha pogut completar l'acció.",
+            "actions": {
+                "confirm": "Confirmar",
+                "complete": "Completar",
+                "cancel": "Cancel·lar"
+            },
+            "pagination": {
+                "previous": "Anterior",
+                "next": "Següent",
+                "results": "resultats"
+            },
+            "dialog": {
+                "back": "Tornar",
+                "reason": "Motiu (opcional)",
+                "confirm": {
+                    "title": "Confirmar reserva",
+                    "description": "El client veurà aquesta reserva com a confirmada.",
+                    "confirm": "Confirmar"
+                },
+                "complete": {
+                    "title": "Marcar com a completada",
+                    "description": "Fes-ho servir quan la cita ja s'hagi fet.",
+                    "confirm": "Marcar completada"
+                },
+                "cancel": {
+                    "title": "Cancel·lar reserva",
+                    "description": "S'alliberarà l'espai. No es pot desfer.",
+                    "confirm": "Cancel·lar reserva"
+                }
             }
         },
         "eventTypes": {
@@ -381,8 +421,27 @@
                     "invalidNotice": "L'antelació mínima ha de ser igual o superior a zero.",
                     "invalidAdvance": "L'antelació màxima ha de ser d'almenys un dia.",
                     "timezoneRequired": "Selecciona un fus horari."
-                }
-            }
+                },
+                "editTitle": "Editar tipus d'esdeveniment",
+                "submitEdit": "Desar canvis",
+                "saving": "Desant…"
+            },
+            "loadError": "No s'han pogut carregar els teus tipus d'esdeveniment.",
+            "actionError": "No s'ha pogut completar l'acció.",
+            "free": "Gratis",
+            "active": "Actiu",
+            "inactive": "Inactiu",
+            "minutes": "{count} min",
+            "activate": "Activar",
+            "deactivate": "Desactivar",
+            "delete": "Eliminar",
+            "deleteDialog": {
+                "title": "Eliminar \"{name}\"?",
+                "description": "Si ja té reserves es desactivarà en lloc d'eliminar-se.",
+                "confirm": "Eliminar",
+                "cancel": "Conservar"
+            },
+            "edit": "Editar"
         },
         "availability": {
             "title": "Disponibilitat",
@@ -394,7 +453,11 @@
             "exceptions": {
                 "title": "Excepcions",
                 "subtitle": "Afegeix dies en què la teva disponibilitat sigui diferent.",
-                "empty": "No hi ha excepcions configurades."
+                "empty": "No hi ha excepcions configurades.",
+                "date": "Data",
+                "allDay": "Tancat tot el dia",
+                "reason": "Motiu (opcional)",
+                "closedAllDay": "Tancat tot el dia"
             },
             "days": {
                 "monday": "Dilluns",
@@ -409,7 +472,22 @@
             "actions": {
                 "add": "Afegir horari",
                 "edit": "Editar",
-                "addException": "Afegir excepció"
+                "addException": "Afegir excepció",
+                "addRange": "Afegir horari",
+                "removeRange": "Treure horari",
+                "removeException": "Treure excepció",
+                "save": "Desar canvis",
+                "discard": "Descartar"
+            },
+            "loadError": "No s'ha pogut carregar la teva disponibilitat.",
+            "saveError": "No s'ha pogut desar el canvi.",
+            "from": "Des de",
+            "to": "Fins a",
+            "unsaved": "Tens canvis sense desar.",
+            "saved": "Horari desat.",
+            "validation": {
+                "invalidRange": "Cada tram necessita una hora de fi posterior a la d'inici.",
+                "overlap": "Els trams d'un mateix dia no es poden solapar."
             }
         },
         "customers": {
@@ -423,15 +501,32 @@
                     "email": "Email",
                     "phone": "Telèfon",
                     "bookings": "Reserves",
-                    "createdAt": "Creat"
+                    "createdAt": "Creat",
+                    "lastBooking": "Última reserva"
                 }
             },
             "actions": {
-                "add": "Afegir client"
+                "add": "Afegir client",
+                "edit": "Editar"
             },
             "empty": {
                 "title": "Encara no hi ha clients",
                 "description": "Els clients apareixeran aquí quan facin una reserva."
+            },
+            "loadError": "No s'han pogut carregar els teus clients.",
+            "search": "Cerca per nom, correu o telèfon…",
+            "emptySearch": "Cap client coincideix amb la teva cerca.",
+            "pagination": {
+                "previous": "Anterior",
+                "next": "Següent",
+                "results": "resultats"
+            },
+            "form": {
+                "addTitle": "Afegir client",
+                "editTitle": "Editar client",
+                "save": "Desar",
+                "cancel": "Cancel·lar",
+                "error": "No s'ha pogut desar el client."
             }
         },
         "settings": {
@@ -540,7 +635,31 @@
             "plans": "Plans",
             "mostPopular": "Més popular",
             "month": "mes",
-            "upgrade": "Millorar el pla"
+            "upgrade": "Millorar el pla",
+            "loadError": "No s'ha pogut carregar la teva subscripció.",
+            "actionError": "No s'ha pogut completar l'acció.",
+            "state": {
+                "trial": "Prova gratuïta",
+                "active": "Activa",
+                "expired": "Caducada",
+                "inactive": "Inactiva"
+            },
+            "trialLeft": "Et {days, plural, one {queda # dia} other {queden # dies}} de prova gratuïta.",
+            "renewsOn": "Es renova el {date}.",
+            "endsOn": "Cancel·lada — accés fins al {date}.",
+            "expiredHint": "Tria un pla per continuar rebent reserves.",
+            "cancel": "Cancel·lar subscripció",
+            "resume": "Reprendre subscripció",
+            "switch": "Canviar a aquest pla",
+            "redirecting": "Redirigint…",
+            "history": "Historial",
+            "cancelDialog": {
+                "title": "Cancel·lar la teva subscripció?",
+                "description": "Mantens l'accés fins al final del període de facturació actual.",
+                "confirm": "Cancel·lar subscripció",
+                "keep": "Mantenir-la"
+            },
+            "managePayments": "Mètode de pagament i factures"
         },
         "billing": {
             "title": "Facturació",
@@ -576,7 +695,44 @@
             "qEventTypes": "Crear un tipus d'esdeveniment",
             "qAvailability": "Configurar la teva disponibilitat",
             "qCalendar": "Obrir el calendari",
-            "hello": "Hola de nou, {name}"
+            "hello": "Hola de nou, {name}",
+            "stats": {
+                "today": "Avui",
+                "todayNote": "Reserves d'avui",
+                "next7Days": "Propers 7 dies",
+                "next7DaysNote": "Reserves properes",
+                "pending": "Pendents",
+                "pendingNote": "Esperant confirmació",
+                "customers": "Clients",
+                "customersNote": "Total de clients",
+                "activeEventTypes": "Tipus d'esdeveniment",
+                "activeEventTypesNote": "Actius a la teva pàgina de reserves",
+                "revenue": "Ingressos del mes",
+                "revenueNote": "Pagaments completats"
+            },
+            "upcoming": {
+                "title": "Properes reserves",
+                "subtitle": "Les teves properes cites",
+                "empty": "Encara no hi ha reserves properes.",
+                "viewAll": "Veure-les totes",
+                "unknownCustomer": "Client"
+            },
+            "status": {
+                "pending": "Pendent",
+                "confirmed": "Confirmada",
+                "cancelled": "Cancel·lada",
+                "completed": "Completada",
+                "no_show": "No presentat"
+            },
+            "billing": {
+                "trial": "Prova gratuïta: {days, plural, one {# dia} other {# dies}} restants",
+                "trialCta": "Triar pla",
+                "expired": "La teva subscripció ha caducat",
+                "expiredCta": "Renovar",
+                "active": "Pla: {plan}"
+            },
+            "loadError": "No s'ha pogut carregar el teu tauler.",
+            "retry": "Torna-ho a provar"
         },
         "lists": {
             "status": {

@@ -268,7 +268,15 @@
             "settings": "Configuración",
             "subscription": "Suscripción",
             "billing": "Facturación",
-            "adminPanel": "Panel de administración"
+            "adminPanel": "Panel de administración",
+            "groups": {
+                "main": "General",
+                "manage": "Gestión",
+                "account": "Cuenta"
+            },
+            "label": "Navegación principal",
+            "openMenu": "Abrir menú",
+            "closeMenu": "Cerrar menú"
         },
         "calendar": {
             "title": "Calendario",
@@ -332,6 +340,38 @@
             "empty": {
                 "title": "No hay reservas",
                 "description": "Las reservas aparecerán aquí cuando tus clientes hagan una."
+            },
+            "allStatuses": "Todos los estados",
+            "loadError": "No se pudieron cargar tus reservas.",
+            "actionError": "No se pudo completar la acción.",
+            "actions": {
+                "confirm": "Confirmar",
+                "complete": "Completar",
+                "cancel": "Cancelar"
+            },
+            "pagination": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+                "results": "resultados"
+            },
+            "dialog": {
+                "back": "Volver",
+                "reason": "Motivo (opcional)",
+                "confirm": {
+                    "title": "Confirmar reserva",
+                    "description": "El cliente verá esta reserva como confirmada.",
+                    "confirm": "Confirmar"
+                },
+                "complete": {
+                    "title": "Marcar como completada",
+                    "description": "Úsalo cuando la cita ya se haya realizado.",
+                    "confirm": "Marcar completada"
+                },
+                "cancel": {
+                    "title": "Cancelar reserva",
+                    "description": "Se liberará el hueco. No se puede deshacer.",
+                    "confirm": "Cancelar reserva"
+                }
             }
         },
         "eventTypes": {
@@ -381,8 +421,27 @@
                 "currenciesUnavailable": "No hay monedas disponibles.",
                 "cancel": "Cancelar",
                 "submit": "Crear tipo de evento",
-                "days": "{count, plural, one {# día} other {# días}}"
-            }
+                "days": "{count, plural, one {# día} other {# días}}",
+                "editTitle": "Editar tipo de evento",
+                "submitEdit": "Guardar cambios",
+                "saving": "Guardando…"
+            },
+            "loadError": "No se pudieron cargar tus tipos de evento.",
+            "actionError": "No se pudo completar la acción.",
+            "free": "Gratis",
+            "active": "Activo",
+            "inactive": "Inactivo",
+            "minutes": "{count} min",
+            "activate": "Activar",
+            "deactivate": "Desactivar",
+            "delete": "Eliminar",
+            "deleteDialog": {
+                "title": "¿Eliminar \"{name}\"?",
+                "description": "Si ya tiene reservas se desactivará en lugar de eliminarse.",
+                "confirm": "Eliminar",
+                "cancel": "Conservar"
+            },
+            "edit": "Editar"
         },
         "availability": {
             "title": "Disponibilidad",
@@ -394,7 +453,11 @@
             "exceptions": {
                 "title": "Excepciones",
                 "subtitle": "Añade días en los que tu disponibilidad sea diferente.",
-                "empty": "No hay excepciones configuradas."
+                "empty": "No hay excepciones configuradas.",
+                "date": "Fecha",
+                "allDay": "Cerrado todo el día",
+                "reason": "Motivo (opcional)",
+                "closedAllDay": "Cerrado todo el día"
             },
             "days": {
                 "monday": "Lunes",
@@ -409,7 +472,22 @@
             "actions": {
                 "add": "Añadir horario",
                 "edit": "Editar",
-                "addException": "Añadir excepción"
+                "addException": "Añadir excepción",
+                "addRange": "Añadir horario",
+                "removeRange": "Quitar horario",
+                "removeException": "Quitar excepción",
+                "save": "Guardar cambios",
+                "discard": "Descartar"
+            },
+            "loadError": "No se pudo cargar tu disponibilidad.",
+            "saveError": "No se pudo guardar el cambio.",
+            "from": "Desde",
+            "to": "Hasta",
+            "unsaved": "Tienes cambios sin guardar.",
+            "saved": "Horario guardado.",
+            "validation": {
+                "invalidRange": "Cada tramo necesita una hora de fin posterior a la de inicio.",
+                "overlap": "Los tramos de un mismo día no pueden solaparse."
             }
         },
         "customers": {
@@ -423,15 +501,32 @@
                     "email": "Email",
                     "phone": "Teléfono",
                     "bookings": "Reservas",
-                    "createdAt": "Creado"
+                    "createdAt": "Creado",
+                    "lastBooking": "Última reserva"
                 }
             },
             "actions": {
-                "add": "Añadir cliente"
+                "add": "Añadir cliente",
+                "edit": "Editar"
             },
             "empty": {
                 "title": "No hay clientes todavía",
                 "description": "Los clientes aparecerán aquí cuando realicen una reserva."
+            },
+            "loadError": "No se pudieron cargar tus clientes.",
+            "search": "Buscar por nombre, correo o teléfono…",
+            "emptySearch": "Ningún cliente coincide con tu búsqueda.",
+            "pagination": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+                "results": "resultados"
+            },
+            "form": {
+                "addTitle": "Añadir cliente",
+                "editTitle": "Editar cliente",
+                "save": "Guardar",
+                "cancel": "Cancelar",
+                "error": "No se pudo guardar el cliente."
             }
         },
         "settings": {
@@ -540,7 +635,31 @@
             "plans": "Planes",
             "mostPopular": "Más popular",
             "month": "mes",
-            "upgrade": "Mejorar plan"
+            "upgrade": "Mejorar plan",
+            "loadError": "No se pudo cargar tu suscripción.",
+            "actionError": "No se pudo completar la acción.",
+            "state": {
+                "trial": "Prueba gratuita",
+                "active": "Activa",
+                "expired": "Caducada",
+                "inactive": "Inactiva"
+            },
+            "trialLeft": "Te {days, plural, one {queda # día} other {quedan # días}} de prueba gratuita.",
+            "renewsOn": "Se renueva el {date}.",
+            "endsOn": "Cancelada — acceso hasta el {date}.",
+            "expiredHint": "Elige un plan para seguir recibiendo reservas.",
+            "cancel": "Cancelar suscripción",
+            "resume": "Reanudar suscripción",
+            "switch": "Cambiar a este plan",
+            "redirecting": "Redirigiendo…",
+            "history": "Historial",
+            "cancelDialog": {
+                "title": "¿Cancelar tu suscripción?",
+                "description": "Mantienes el acceso hasta el final del periodo de facturación actual.",
+                "confirm": "Cancelar suscripción",
+                "keep": "Mantenerla"
+            },
+            "managePayments": "Método de pago y facturas"
         },
         "billing": {
             "title": "Facturación",
@@ -576,7 +695,44 @@
             "qEventTypes": "Crear un tipo de evento",
             "qAvailability": "Configurar tu disponibilidad",
             "qCalendar": "Abrir el calendario",
-            "hello": "Hola de nuevo, {name}"
+            "hello": "Hola de nuevo, {name}",
+            "stats": {
+                "today": "Hoy",
+                "todayNote": "Reservas de hoy",
+                "next7Days": "Próximos 7 días",
+                "next7DaysNote": "Reservas próximas",
+                "pending": "Pendientes",
+                "pendingNote": "Esperando confirmación",
+                "customers": "Clientes",
+                "customersNote": "Total de clientes",
+                "activeEventTypes": "Tipos de evento",
+                "activeEventTypesNote": "Activos en tu página de reservas",
+                "revenue": "Ingresos del mes",
+                "revenueNote": "Pagos completados"
+            },
+            "upcoming": {
+                "title": "Próximas reservas",
+                "subtitle": "Tus próximas citas",
+                "empty": "Aún no hay reservas próximas.",
+                "viewAll": "Ver todas",
+                "unknownCustomer": "Cliente"
+            },
+            "status": {
+                "pending": "Pendiente",
+                "confirmed": "Confirmada",
+                "cancelled": "Cancelada",
+                "completed": "Completada",
+                "no_show": "No presentado"
+            },
+            "billing": {
+                "trial": "Prueba gratuita: {days, plural, one {# día} other {# días}} restantes",
+                "trialCta": "Elegir plan",
+                "expired": "Tu suscripción ha caducado",
+                "expiredCta": "Renovar",
+                "active": "Plan: {plan}"
+            },
+            "loadError": "No se pudo cargar tu panel.",
+            "retry": "Reintentar"
         },
         "lists": {
             "status": {

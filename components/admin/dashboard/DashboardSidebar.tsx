@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
     Activity,
     BarChart3,
+    ArrowLeft,
     Building2,
     CreditCard,
     LayoutDashboard,
@@ -87,13 +88,13 @@ export default function DashboardSidebar() {
 
     const brand = (
         <Link href="/admin" className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white shadow-sm">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-gray-900 text-sm font-bold text-white">
                 B
             </span>
             <span className="text-base font-semibold tracking-tight text-gray-900">
                 Booking
             </span>
-            <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-600">
+            <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gray-500">
                 Admin
             </span>
         </Link>
@@ -101,6 +102,13 @@ export default function DashboardSidebar() {
 
     const nav = (
         <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4" aria-label="Admin">
+            <Link
+                href="/en/dashboard/settings"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+            >
+                <ArrowLeft className="size-4 shrink-0" />
+                Back to app
+            </Link>
             {sections.map((section) => (
                 <div key={section.title}>
                     <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
@@ -116,16 +124,16 @@ export default function DashboardSidebar() {
                                     onClick={() => setOpen(false)}
                                     aria-current={active ? "page" : undefined}
                                     className={[
-                                        "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
+                                        "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900",
                                         active
-                                            ? "bg-indigo-50 text-indigo-700"
+                                            ? "bg-gray-900 text-white shadow-sm"
                                             : "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
                                     ].join(" ")}
                                 >
                                     <Icon
                                         className={[
                                             "size-4 shrink-0",
-                                            active ? "text-indigo-600" : "text-gray-400 group-hover:text-gray-700",
+                                            active ? "text-white" : "text-gray-400 group-hover:text-gray-700",
                                         ].join(" ")}
                                     />
                                     {label}

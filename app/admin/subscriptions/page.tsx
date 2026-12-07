@@ -1,9 +1,11 @@
 "use client";
 
-import { CreditCard, Search } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Badge, Card, Empty, PageHeader, Skeleton, btnGhost, inputCls, td, th, toneOf } from "@/components/admin/ui";
 import { adminFetch, money, shortDate } from "@/lib/adminFetch";
+import { Badge, statusTone } from "@/components/ui/Badge";
+import { DataTable, ErrorNote, Pagination } from "@/components/ui/DataTable";
+import { SearchInput, Select } from "@/components/ui/fields";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 type Subscription = {
   id: string;
@@ -48,91 +50,56 @@ export default function SubscriptionsPage() {
 
   return (
     <div>
-      <PageHeader title="Subscriptions" subtitle={`${meta ? `${meta.total} in total. ` : ""}Grant or remove a plan manually from Organizations.`} />
+      <PageHeader
+        title="Subscriptions"
+        description={`${meta ? `${meta.total} in total. ` : ""}Grant or remove a plan manually from the organization page.`}
+      />
 
-      <Card>
-        <div className="flex flex-wrap items-center gap-3 border-b border-gray-100 p-4">
-          <div className="relative min-w-56 flex-1">
-            <Search className="absolute left-3 top-3 size-4 text-gray-400" />
-            <input
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Search organization…"
-              className={`${inputCls} w-full pl-9`}
-            />
-          </div>
-          <select
-            value={status}
-            onChange={(e) => {
-              setStatus(e.target.value);
-              setPage(1);
-            }}
-            className={inputCls}
-          >
-            {STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {s ? s.replace("_", " ") : "All statuses"}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className="mb-4 flex flex-wrap gap-3">
+        <SearchInput
+          className="w-full sm:w-72"
+          value={search}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
+          placeholder="Search organization…"
+          aria-label="Search organization"
+        />
+        <Select
+          value={status}
+          aria-label="Filter by status"
+          onChange={(e) => {
+            setStatus(e.target.value);
+            setPage(1);
+          }}
+        >
+          {STATUSES.map((s) => (
+            <option key={s} value={s}>
+              {s ? s.replace("_", " ") : "All statuses"}
+            </option>
+          ))}
+        </Select>
+      </div>
 
-        {error && <p className="m-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <ErrorNote>{error}</ErrorNote>}
 
-        {loading ? (
-          <Skeleton rows={5} />
-        ) : rows.length === 0 ? (
-          <Empty icon={CreditCard} title="No subscriptions" text="Try another search or status." />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50/70">
-                <tr>
-                  {["Organization", "Plan", "Status", "Source", "Renews / ends", "Started"].map((h) => (
-                    <th key={h} className={th}>
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {rows.map((s) => (
-                  <tr key={s.id} className="transition hover:bg-gray-50/60">
-                    <td className={`${td} font-medium text-gray-900`}>{s.organization?.name ?? "—"}</td>
-                    <td className={`${td} capitalize`}>{s.plan ? `${s.plan.slug} · ${money(s.plan.price, s.plan.currency)}` : "—"}</td>
-                    <td className={td}>
-                      <Badge tone={toneOf(s.status)}>{s.status.replace("_", " ")}</Badge>
-                      {s.cancelAtPeriodEnd && <span className="ml-2 text-xs text-gray-500">cancels at period end</span>}
-                    </td>
-                    <td className={`${td} capitalize`}>{s.source ?? "—"}</td>
-                    <td className={td}>{shortDate(s.currentPeriodEnd)}</td>
-                    <td className={td}>{shortDate(s.startsAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+      <DataTable
+        loading={loading}
+        rows={rows}
+        rowKey={(s) => s.id}
+        empty="No subscriptions found."
+        columns={[
+          { header: "Organization", cell: (s) => <span className="font-medium text-gray-900">{s.organization?.name ?? "—"}</span> },
+          { header: "Plan", cell: (s) => (s.plan ? <span className="capitalize">{s.plan.slug} · {money(s.plan.price, s.plan.currency)}</span> : "—") },
+          { header: "Status", cell: (s) => <Badge tone={statusTone(s.status)}>{s.status.replace("_", " ")}{s.cancelAtPeriodEnd ? " · cancels" : ""}</Badge> },
+          { header: "Source", cell: (s) => <span className="capitalize">{s.source ?? "—"}</span> },
+          { header: "Renews / ends", cell: (s) => shortDate(s.currentPeriodEnd) },
+          { header: "Started", cell: (s) => shortDate(s.startsAt) },
+        ]}
+      />
 
-        {meta && meta.last_page > 1 && (
-          <div className="flex items-center justify-between border-t border-gray-100 px-5 py-3 text-sm text-gray-500">
-            <span>
-              Page {meta.current_page} of {meta.last_page}
-            </span>
-            <div className="flex gap-2">
-              <button disabled={page <= 1} onClick={() => setPage(page - 1)} className={`${btnGhost} disabled:opacity-40`}>
-                Previous
-              </button>
-              <button disabled={page >= meta.last_page} onClick={() => setPage(page + 1)} className={`${btnGhost} disabled:opacity-40`}>
-                Next
-              </button>
-            </div>
-          </div>
-        )}
-      </Card>
+      {meta && <Pagination page={page} lastPage={meta.last_page} total={meta.total} onChange={setPage} />}
     </div>
   );
 }

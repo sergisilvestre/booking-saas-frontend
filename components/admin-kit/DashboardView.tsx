@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { AdminApi, AdminStats } from "./types";
 import { fmtDate, initials } from "./format";
+import { StatCard } from "@/components/ui/Card";
 
 /** Platform dashboard: KPI cards, 30-day sign-ups chart and top users. */
 export function DashboardView({ api, usersHref }: { api: AdminApi; usersHref: string }) {
@@ -37,13 +38,7 @@ export function DashboardView({ api, usersHref }: { api: AdminApi; usersHref: st
       {error && <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">Could not load the statistics.</p>}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map((c) => (
-          <div key={c.label} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{c.label}</p>
-            {s ? <p className="mt-2 text-3xl font-semibold tabular-nums text-gray-900">{c.value ?? "–"}</p> : <div className="mt-3 h-8 w-16 animate-pulse rounded bg-gray-100" />}
-            <p className="mt-1 text-xs text-gray-500">{c.note}</p>
-          </div>
-        ))}
+        {cards.map((c) => <StatCard key={c.label} label={c.label} value={c.value} note={c.note} loading={!s} />)}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">

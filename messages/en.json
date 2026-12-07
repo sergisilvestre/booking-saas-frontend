@@ -274,7 +274,15 @@
             "settings": "Settings",
             "subscription": "Subscription",
             "billing": "Billing",
-            "adminPanel": "Admin panel"
+            "adminPanel": "Admin panel",
+            "groups": {
+                "main": "Overview",
+                "manage": "Manage",
+                "account": "Account"
+            },
+            "label": "Main navigation",
+            "openMenu": "Open menu",
+            "closeMenu": "Close menu"
         },
         "calendar": {
             "title": "Calendar",
@@ -338,6 +346,38 @@
             "empty": {
                 "title": "No bookings",
                 "description": "Bookings will appear here when your customers make one."
+            },
+            "allStatuses": "All statuses",
+            "loadError": "Could not load your bookings.",
+            "actionError": "The action could not be completed.",
+            "actions": {
+                "confirm": "Confirm",
+                "complete": "Complete",
+                "cancel": "Cancel"
+            },
+            "pagination": {
+                "previous": "Previous",
+                "next": "Next",
+                "results": "results"
+            },
+            "dialog": {
+                "back": "Back",
+                "reason": "Reason (optional)",
+                "confirm": {
+                    "title": "Confirm booking",
+                    "description": "The customer will see this booking as confirmed.",
+                    "confirm": "Confirm"
+                },
+                "complete": {
+                    "title": "Mark as completed",
+                    "description": "Use this once the appointment has taken place.",
+                    "confirm": "Mark completed"
+                },
+                "cancel": {
+                    "title": "Cancel booking",
+                    "description": "The slot will be released. This cannot be undone.",
+                    "confirm": "Cancel booking"
+                }
             }
         },
         "eventTypes": {
@@ -382,8 +422,27 @@
                     "invalidNotice": "Minimum notice must be greater than or equal to zero.",
                     "invalidAdvance": "The maximum booking window must be at least one day.",
                     "timezoneRequired": "Select a time zone."
-                }
-            }
+                },
+                "editTitle": "Edit event type",
+                "submitEdit": "Save changes",
+                "saving": "Saving…"
+            },
+            "loadError": "Could not load your event types.",
+            "actionError": "The action could not be completed.",
+            "free": "Free",
+            "active": "Active",
+            "inactive": "Inactive",
+            "minutes": "{count} min",
+            "activate": "Activate",
+            "deactivate": "Deactivate",
+            "delete": "Delete",
+            "deleteDialog": {
+                "title": "Delete \"{name}\"?",
+                "description": "If it already has bookings it will be deactivated instead of deleted.",
+                "confirm": "Delete",
+                "cancel": "Keep"
+            },
+            "edit": "Edit"
         },
         "availability": {
             "title": "Availability",
@@ -395,7 +454,11 @@
             "exceptions": {
                 "title": "Exceptions",
                 "subtitle": "Add days when your availability is different.",
-                "empty": "No exceptions configured."
+                "empty": "No exceptions configured.",
+                "date": "Date",
+                "allDay": "Closed all day",
+                "reason": "Reason (optional)",
+                "closedAllDay": "Closed all day"
             },
             "days": {
                 "monday": "Monday",
@@ -410,7 +473,22 @@
             "actions": {
                 "add": "Add schedule",
                 "edit": "Edit",
-                "addException": "Add exception"
+                "addException": "Add exception",
+                "addRange": "Add hours",
+                "removeRange": "Remove hours",
+                "removeException": "Remove exception",
+                "save": "Save changes",
+                "discard": "Discard"
+            },
+            "loadError": "Could not load your availability.",
+            "saveError": "The change could not be saved.",
+            "from": "From",
+            "to": "To",
+            "unsaved": "You have unsaved changes.",
+            "saved": "Schedule saved.",
+            "validation": {
+                "invalidRange": "Each range needs an end time after its start time.",
+                "overlap": "Time ranges on the same day cannot overlap."
             }
         },
         "customers": {
@@ -424,15 +502,32 @@
                     "email": "Email",
                     "phone": "Phone",
                     "bookings": "Bookings",
-                    "createdAt": "Created"
+                    "createdAt": "Created",
+                    "lastBooking": "Last booking"
                 }
             },
             "actions": {
-                "add": "Add customer"
+                "add": "Add customer",
+                "edit": "Edit"
             },
             "empty": {
                 "title": "No customers yet",
                 "description": "Customers will appear here when they make a booking."
+            },
+            "loadError": "Could not load your customers.",
+            "search": "Search by name, email or phone…",
+            "emptySearch": "No customers match your search.",
+            "pagination": {
+                "previous": "Previous",
+                "next": "Next",
+                "results": "results"
+            },
+            "form": {
+                "addTitle": "Add customer",
+                "editTitle": "Edit customer",
+                "save": "Save",
+                "cancel": "Cancel",
+                "error": "The customer could not be saved."
             }
         },
         "settings": {
@@ -538,7 +633,31 @@
             "plans": "Plans",
             "mostPopular": "Most popular",
             "month": "month",
-            "upgrade": "Upgrade plan"
+            "upgrade": "Upgrade plan",
+            "loadError": "Could not load your subscription.",
+            "actionError": "The action could not be completed.",
+            "state": {
+                "trial": "Free trial",
+                "active": "Active",
+                "expired": "Expired",
+                "inactive": "Inactive"
+            },
+            "trialLeft": "{days, plural, one {# day} other {# days}} left in your free trial.",
+            "renewsOn": "Renews on {date}.",
+            "endsOn": "Cancelled — access until {date}.",
+            "expiredHint": "Choose a plan to keep taking bookings.",
+            "cancel": "Cancel subscription",
+            "resume": "Resume subscription",
+            "switch": "Switch to this plan",
+            "redirecting": "Redirecting…",
+            "history": "History",
+            "cancelDialog": {
+                "title": "Cancel your subscription?",
+                "description": "You keep access until the end of the current billing period.",
+                "confirm": "Cancel subscription",
+                "keep": "Keep it"
+            },
+            "managePayments": "Payment method & invoices"
         },
         "billing": {
             "title": "Billing",
@@ -574,7 +693,44 @@
             "qEventTypes": "Create an event type",
             "qAvailability": "Set your availability",
             "qCalendar": "Open the calendar",
-            "hello": "Welcome back, {name}"
+            "hello": "Welcome back, {name}",
+            "stats": {
+                "today": "Today",
+                "todayNote": "Bookings today",
+                "next7Days": "Next 7 days",
+                "next7DaysNote": "Upcoming bookings",
+                "pending": "Pending",
+                "pendingNote": "Waiting for confirmation",
+                "customers": "Customers",
+                "customersNote": "Total customers",
+                "activeEventTypes": "Event types",
+                "activeEventTypesNote": "Active on your booking page",
+                "revenue": "Revenue this month",
+                "revenueNote": "Completed payments"
+            },
+            "upcoming": {
+                "title": "Upcoming bookings",
+                "subtitle": "Your next appointments",
+                "empty": "No upcoming bookings yet.",
+                "viewAll": "View all",
+                "unknownCustomer": "Customer"
+            },
+            "status": {
+                "pending": "Pending",
+                "confirmed": "Confirmed",
+                "cancelled": "Cancelled",
+                "completed": "Completed",
+                "no_show": "No show"
+            },
+            "billing": {
+                "trial": "Free trial: {days, plural, one {# day} other {# days}} left",
+                "trialCta": "Choose a plan",
+                "expired": "Your subscription has expired",
+                "expiredCta": "Renew",
+                "active": "Plan: {plan}"
+            },
+            "loadError": "Could not load your dashboard.",
+            "retry": "Retry"
         },
         "lists": {
             "status": {

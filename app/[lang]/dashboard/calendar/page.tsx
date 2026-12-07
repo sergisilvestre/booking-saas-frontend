@@ -9,11 +9,27 @@ import interactionPlugin from "@fullcalendar/interaction/index.js";
 import type {
     CalendarApi,
     DatesSetArg,
+    EventInput,
 } from "@fullcalendar/core/index.js";
 import { apiFetch } from "@/lib/api";
 
 type Props = {
     lang: string;
+};
+
+type ApiBooking = {
+    id: string;
+    startAt: string;
+    endAt: string;
+    status: string;
+    customer: { name: string } | null;
+    eventType: { name: string } | null;
+};
+
+const STATUS_COLORS: Record<string, string> = {
+    pending: "#d97706",
+    confirmed: "#111827",
+    completed: "#059669",
 };
 
 type CalendarView =
@@ -64,6 +80,52 @@ export default function CalendarPage({ lang }: Props) {
     const t = useTranslations("dashboard.calendar");
 
     const calendarApiRef = useRef<CalendarApi | null>(null);
+
+    const [visibleRange, setVisibleRange] = useState<{ from: string; to: string } | null>(null);
+    const [calendarEvents, setCalendarEvents] = useState<EventInput[]>([]);
+    const [reloadKey, setReloadKey] = useState(0);
+    const [bookingError, setBookingError] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (!visibleRange) return;
+        let cancelled = false;
+
+        async function loadBookings(range: { from: string; to: string }) {
+            const qs = new URLSearchParams({
+                from: range.from.slice(0, 10),
+                to: range.to.slice(0, 10),
+                per_page: "500",
+            });
+            try {
+                const response = await apiFetch(`organization/bookings?${qs}`, {
+                    organization: true,
+                    showLoading: false,
+                });
+                if (!response.ok || cancelled) return;
+                const result = (await response.json()) as { data: ApiBooking[] };
+                setCalendarEvents(
+                    result.data
+                        .filter((b) => b.status !== "cancelled")
+                        .map((b) => ({
+                            id: b.id,
+                            title: `${b.customer?.name ?? ""} · ${b.eventType?.name ?? ""}`.replace(/^ · | · $/g, ""),
+                            // Wall-clock time of the organization, shown as is.
+                            start: b.startAt.replace(" ", "T"),
+                            end: b.endAt.replace(" ", "T"),
+                            backgroundColor: STATUS_COLORS[b.status] ?? "#111827",
+                            borderColor: STATUS_COLORS[b.status] ?? "#111827",
+                        })),
+                );
+            } catch {
+                // The calendar stays usable; events simply do not refresh.
+            }
+        }
+
+        void loadBookings(visibleRange);
+        return () => {
+            cancelled = true;
+        };
+    }, [visibleRange, reloadKey]);
 
     const [currentTitle, setCurrentTitle] = useState("");
     const [currentView, setCurrentView] =
@@ -126,6 +188,11 @@ export default function CalendarPage({ lang }: Props) {
     function handleDatesSet(info: DatesSetArg) {
         setCurrentTitle(info.view.title);
         setCurrentView(info.view.type as CalendarView);
+        setVisibleRange((current) =>
+            current?.from === info.startStr && current?.to === info.endStr
+                ? current
+                : { from: info.startStr, to: info.endStr },
+        );
     }
 
     function openBookingForm(date?: string) {
@@ -380,20 +447,28 @@ export default function CalendarPage({ lang }: Props) {
             );
 
             if (!response.ok) {
-                throw new Error(
-                    "Failed to create booking.",
-                );
+                const body = (await response.json().catch(() => null)) as { message?: string } | null;
+                throw new Error(body?.message || "Failed to create booking.");
             }
 
             closeBookingForm();
+            setReloadKey((key) => key + 1);
 
         } catch (error) {
             console.error(error);
+            setBookingError(error instanceof Error ? error.message : "Failed to create booking.");
+            window.setTimeout(() => setBookingError(null), 6000);
         }
     }
 
     return (
         <div>
+            {bookingError && (
+                <div role="alert" className="fixed bottom-4 right-4 z-[70] max-w-sm rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 shadow-lg">
+                    {bookingError}
+                </div>
+            )}
+
             {/* Header */}
             <div className="mb-8 flex items-center justify-between">
                 <div>
@@ -515,7 +590,7 @@ export default function CalendarPage({ lang }: Props) {
                     fixedWeekCount={false}
                     datesSet={handleDatesSet}
                     dateClick={handleDateClick}
-                    events={[]}
+                    events={calendarEvents}
                 />
             </div>
 
