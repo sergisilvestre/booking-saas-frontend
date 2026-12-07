@@ -647,7 +647,8 @@
                 "description": "You keep access until the end of the current billing period.",
                 "confirm": "Cancel subscription",
                 "keep": "Keep it"
-            }
+            },
+            "managePayments": "Payment method & invoices"
         },
         "billing": {
             "title": "Billing",

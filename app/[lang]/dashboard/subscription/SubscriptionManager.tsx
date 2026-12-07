@@ -29,7 +29,7 @@ type Summary = {
     source: string | null;
     currentPeriodEnd: string | null;
     cancelAtPeriodEnd: boolean;
-    history: { id: string; plan: { slug: string } | null; status: string; startsAt: string | null; endsAt: string | null }[];
+    history: { id: string; source: string | null; plan: { slug: string } | null; status: string; startsAt: string | null; endsAt: string | null }[];
 };
 
 export default function SubscriptionManager() {
@@ -111,6 +111,14 @@ export default function SubscriptionManager() {
             await post("/resume");
             await load();
         });
+
+    const openPortal = () =>
+        run("portal", async () => {
+            const result = (await post("/portal", { locale })) as { url?: string };
+            if (result.url) window.location.assign(result.url);
+        });
+
+    const hasStripeProfile = summary?.history.some((h) => h.source === "stripe") ?? false;
 
     const date = (raw: string | null) =>
         raw ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(raw)) : "—";
@@ -209,7 +217,15 @@ export default function SubscriptionManager() {
             </section>
 
             {summary && summary.history.length > 0 && (
-                <Card title={t("history")} flush>
+                <Card
+                    title={t("history")}
+                    flush
+                    actions={hasStripeProfile ? (
+                        <Button disabled={working !== null} onClick={openPortal}>
+                            {working === "portal" ? t("redirecting") : t("managePayments")}
+                        </Button>
+                    ) : undefined}
+                >
                     <ul className="divide-y divide-gray-100">
                         {summary.history.map((h) => (
                             <li key={h.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">

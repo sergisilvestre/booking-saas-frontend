@@ -649,7 +649,8 @@
                 "description": "Mantens l'accés fins al final del període de facturació actual.",
                 "confirm": "Cancel·lar subscripció",
                 "keep": "Mantenir-la"
-            }
+            },
+            "managePayments": "Mètode de pagament i factures"
         },
         "billing": {
             "title": "Facturació",
