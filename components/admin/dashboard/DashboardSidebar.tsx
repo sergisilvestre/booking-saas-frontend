@@ -25,6 +25,10 @@ export default function DashboardSidebar() {
             href: "/admin/subscriptions",
         },
         {
+            label: "Monitoring",
+            href: "/admin/monitoring",
+        },
+        {
             label: "Settings",
             href: "/admin/settings",
         },
