@@ -75,13 +75,16 @@ export function ObserveHubMonitoring() {
   });
 
   return (
-    <section className="mb-10 max-w-lg space-y-3">
-      <h2 className="font-semibold">{t("Monitoring (ObserveHub)")}</h2>
+    <section className="max-w-2xl space-y-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="flex items-center gap-3">
+        <h2 className="font-semibold text-gray-900">{t("Monitoring (ObserveHub)")}</h2>
+        <span className={`size-2.5 rounded-full ${connected ? "bg-emerald-500" : "bg-gray-300"}`} />
+      </div>
       <p className="text-sm text-slate-600">{status} {t("Errors from the API and the web app are sent to ObserveHub.")}</p>
       <ErrorText error={error} />
       {msg && <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">{msg}</p>}
 
-      <dl className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 rounded-md border border-slate-200 bg-white px-4 py-3 text-sm">
+      <dl className="grid grid-cols-[11rem_1fr] gap-y-2 gap-x-3 gap-y-1 rounded-xl bg-gray-50 px-4 py-3 text-sm">
         <dt className="text-slate-500">{t("ObserveHub API URL")}</dt><dd className="break-all">{h.url ?? "—"}</dd>
         <dt className="text-slate-500">{t("ObserveHub web address")}</dt><dd className="break-all">{h.web_url ?? "—"}</dd>
         <dt className="text-slate-500">{t("Service name")}</dt><dd>{h.service ?? "—"}</dd>

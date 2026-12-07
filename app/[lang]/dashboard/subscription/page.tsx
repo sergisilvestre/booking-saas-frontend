@@ -174,7 +174,7 @@ export default async function SubscriptionPage({
 
                             <button
                                 type="button"
-                                className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800"
+                                className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
                             >
                                 {t("paymentMethod.add")}
                             </button>
@@ -249,7 +249,7 @@ export default async function SubscriptionPage({
                                     className={`mt-6 w-full rounded-xl px-4 py-3 text-sm font-semibold transition ${plan.slug === "free"
                                             ? "cursor-not-allowed bg-gray-100 text-gray-500"
                                             : highlighted
-                                                ? "bg-gray-900 text-white hover:bg-gray-800"
+                                                ? "bg-gray-900 text-white hover:bg-indigo-500"
                                                 : "border border-gray-300 bg-white text-gray-900 hover:bg-gray-50"
                                         }`}
                                 >

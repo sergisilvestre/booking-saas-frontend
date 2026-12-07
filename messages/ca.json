@@ -4,6 +4,7 @@
             "features": "Funcionalitats",
             "howItWorks": "Com funciona",
             "pricing": "Preus",
+            "faq": "Preguntes",
             "login": "Iniciar sessió",
             "register": "Crear compte"
         },
@@ -16,7 +17,8 @@
             "discover": "Descobreix com funciona",
             "note": "Sense targeta de crèdit · Configuració en minuts",
             "noCreditCard": "No necessites targeta de crèdit",
-            "setup": "Configura-ho en pocs minuts"
+            "setup": "Configura-ho en pocs minuts",
+            "cancelAnytime": "Cancel·la quan vulguis"
         },
         "dashboard": {
             "dashboard": "Panell",
@@ -85,6 +87,36 @@
             "startFree": "Començar gratis",
             "startNow": "Començar ara"
         },
+        "seo": {
+            "title": "Booking: sistema de reserves en línia per al teu negoci",
+            "description": "Gestiona reserves, disponibilitat i clients des d'un sol lloc. Crea el teu compte gratis i comença a rebre reserves avui."
+        },
+        "faq": {
+            "title": "Preguntes freqüents",
+            "description": "El bàsic per començar amb el teu sistema de reserves.",
+            "items": [
+                {
+                    "question": "Com reserven els meus clients?",
+                    "answer": "Els teus clients trien servei, dia i hora des de la teva pàgina de reserves, i tu veus cada reserva al teu panell."
+                },
+                {
+                    "question": "Com configuro la meva disponibilitat?",
+                    "answer": "Defineixes els teus horaris i les excepcions (vacances, festius) i només s'ofereixen els buits lliures."
+                },
+                {
+                    "question": "Està disponible en diversos idiomes?",
+                    "answer": "Sí, la plataforma està disponible en castellà, català i anglès."
+                },
+                {
+                    "question": "Què inclou cada pla?",
+                    "answer": "A la secció de preus veus què inclou cada tarifa abans de decidir."
+                },
+                {
+                    "question": "Quant es triga a començar?",
+                    "answer": "Crea el teu compte gratis i configura el teu sistema de reserves en qüestió de minuts."
+                }
+            ]
+        },
         "cta": {
             "title": "Comença a rebre reserves avui",
             "description": "Crea el teu compte i configura el teu sistema de reserves en qüestió de minuts.",
@@ -94,7 +126,40 @@
             "copyright": "© 2026 Booking. Tots els drets reservats.",
             "privacy": "Privacitat",
             "terms": "Termes i condicions"
-        }
+        },
+        "problem": {
+            "eyebrow": "El problema",
+            "title": "La teva agenda no hauria de dependre de WhatsApp",
+            "description": "Cada reserva a mà et pren temps i et costa clients.",
+            "items": {
+                "calls": {
+                    "before": "Trucades i missatges a totes hores",
+                    "after": "Els teus clients reserven sols, 24/7"
+                },
+                "noshows": {
+                    "before": "Cites oblidades i buits a l'agenda",
+                    "after": "Agenda ordenada i sense solapaments"
+                },
+                "chaos": {
+                    "before": "Llibreta, Excel i notes soltes",
+                    "after": "Tot en un sol panell, des del mòbil"
+                }
+            }
+        },
+        "sectors": {
+            "eyebrow": "Per al teu negoci",
+            "title": "Fet per a negocis que viuen de les cites",
+            "description": "Si treballes amb cites, funciona per a tu.",
+            "items": {
+                "beauty": "Perruqueries i estètica",
+                "health": "Fisioteràpia i salut",
+                "coaching": "Coaching i consultoria",
+                "fitness": "Entrenadors personals",
+                "education": "Classes i tutories",
+                "other": "I qualsevol servei amb cita"
+            }
+        },
+        "stickyCta": "Crear compte gratis"
     },
     "register": {
         "title": "Crea el teu compte",
@@ -202,7 +267,8 @@
             "team": "Equip",
             "settings": "Configuració",
             "subscription": "Subscripció",
-            "billing": "Facturació"
+            "billing": "Facturació",
+            "adminPanel": "Panell d'administració"
         },
         "calendar": {
             "title": "Calendari",
@@ -490,6 +556,43 @@
                 "title": "No hi ha factures",
                 "description": "Encara no tens cap factura."
             }
+        },
+        "home": {
+            "today": "Avui",
+            "next7Days": "Propers 7 dies",
+            "pending": "Pendents",
+            "customers": "Clients",
+            "revenue": "Ingressos del mes",
+            "upcomingTitle": "Properes reserves",
+            "upcomingEmpty": "Encara no hi ha reserves properes.",
+            "viewAll": "Veure-les totes",
+            "trialLeft": "Et queden {days} dies de prova",
+            "quick": "Accions ràpides",
+            "qEventTypes": "Crear un tipus d'esdeveniment",
+            "qAvailability": "Configurar la teva disponibilitat",
+            "qCalendar": "Obrir el calendari",
+            "hello": "Hola de nou, {name}"
+        },
+        "lists": {
+            "status": {
+                "pending": "Pendent",
+                "confirmed": "Confirmada",
+                "cancelled": "Cancel·lada",
+                "completed": "Completada"
+            },
+            "act": {
+                "confirm": "Confirmar",
+                "cancel": "Cancel·lar",
+                "complete": "Completar",
+                "cancelReason": "Motiu de la cancel·lació (opcional):"
+            },
+            "prev": "Anterior",
+            "next": "Següent",
+            "page": "Pàgina {page} de {last}",
+            "error": "No s'han pogut carregar les dades.",
+            "csearch": "Cerca clients...",
+            "paid": "Pagada",
+            "noPhone": "—"
         }
     },
     "validation": {

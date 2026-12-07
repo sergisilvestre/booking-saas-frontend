@@ -1,11 +1,12 @@
 "use client";
 
+import { PageHeader } from "@/components/admin/ui";
 import { ObserveHubMonitoring } from "@/components/admin/ObserveHubMonitoring";
 
 export default function MonitoringPage() {
     return (
         <div>
-            <h1 className="mb-6 text-2xl font-bold tracking-tight text-gray-900">Monitoring</h1>
+            <PageHeader title="Monitoring" subtitle="Errors and performance from ObserveHub." />
             <ObserveHubMonitoring />
         </div>
     );
