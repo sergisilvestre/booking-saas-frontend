@@ -44,26 +44,32 @@ export default async function HomePage({
     {
       key: "onlineBookings",
       icon: "📅",
+      tone: "bg-indigo-100",
     },
     {
       key: "availability",
       icon: "⏰",
+      tone: "bg-violet-100",
     },
     {
       key: "bookingPage",
       icon: "🔗",
+      tone: "bg-sky-100",
     },
     {
       key: "customers",
       icon: "👥",
+      tone: "bg-emerald-100",
     },
     {
       key: "calendar",
       icon: "🗓️",
+      tone: "bg-amber-100",
     },
     {
       key: "payments",
       icon: "💳",
+      tone: "bg-rose-100",
     },
   ];
 
@@ -90,7 +96,7 @@ export default async function HomePage({
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
           <Link
             href={`/${lang}`}
-            className="text-xl font-bold tracking-tight"
+            className="bg-linear-to-r from-indigo-600 to-violet-600 bg-clip-text text-xl font-bold tracking-tight text-transparent"
           >
             Booking
           </Link>
@@ -130,7 +136,7 @@ export default async function HomePage({
 
             <Link
               href={`/${lang}/auth/register`}
-              className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-800"
+              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
             >
               {t("header.register")}
             </Link>
@@ -139,16 +145,20 @@ export default async function HomePage({
       </header>
 
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-6 pb-24 pt-20 lg:px-8 lg:pb-32 lg:pt-28">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-linear-to-b from-indigo-50 via-violet-50/60 to-white" />
+        <div aria-hidden className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-indigo-300/30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-12 right-1/4 h-72 w-72 rounded-full bg-violet-300/30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute right-10 top-40 h-48 w-48 rounded-full bg-amber-200/30 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-20 lg:px-8 lg:pb-32 lg:pt-28">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-600">
+            <div className="mb-6 inline-flex items-center rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700">
               {t("hero.badge")}
             </div>
 
             <h1 className="text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl lg:text-7xl">
               {t("hero.title")}
 
-              <span className="block text-gray-500">
+              <span className="block bg-linear-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
                 {t("hero.titleHighlight")}
               </span>
             </h1>
@@ -160,14 +170,14 @@ export default async function HomePage({
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href={`/${lang}/auth/register`}
-                className="w-full rounded-xl bg-gray-900 px-7 py-3.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 sm:w-auto"
+                className="w-full rounded-xl bg-indigo-600 px-7 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-700 sm:w-auto"
               >
                 {t("hero.register")}
               </Link>
 
               <a
                 href={`/${lang}#how-it-works`}
-                className="w-full rounded-xl border border-gray-200 px-7 py-3.5 text-center text-sm font-semibold text-gray-700 transition hover:bg-gray-50 sm:w-auto"
+                className="w-full rounded-xl border border-indigo-200 bg-white px-7 py-3.5 text-center text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50 sm:w-auto"
               >
                 {t("hero.discover")}
               </a>
@@ -182,17 +192,17 @@ export default async function HomePage({
           <div className="mx-auto mt-20 max-w-5xl">
             <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-2xl">
               <div className="flex h-10 items-center gap-2 border-b border-gray-200 bg-white px-4">
-                <span className="h-3 w-3 rounded-full bg-gray-300" />
-                <span className="h-3 w-3 rounded-full bg-gray-300" />
-                <span className="h-3 w-3 rounded-full bg-gray-300" />
+                <span className="h-3 w-3 rounded-full bg-rose-300" />
+                <span className="h-3 w-3 rounded-full bg-amber-300" />
+                <span className="h-3 w-3 rounded-full bg-emerald-300" />
               </div>
 
               <div className="grid min-h-[420px] grid-cols-12">
                 <aside className="col-span-3 hidden border-r border-gray-200 bg-white p-5 md:block">
-                  <div className="mb-8 h-5 w-24 rounded bg-gray-200" />
+                  <div className="mb-8 h-5 w-24 rounded bg-linear-to-r from-indigo-300 to-violet-300" />
 
                   <div className="space-y-3">
-                    <div className="rounded-lg bg-gray-100 px-3 py-2 text-sm font-medium">
+                    <div className="rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700">
                       {t("dashboard.dashboard")}
                     </div>
 
@@ -213,13 +223,13 @@ export default async function HomePage({
                 <div className="col-span-12 bg-gray-50 p-6 md:col-span-9 md:p-8">
                   <div className="grid gap-4 sm:grid-cols-3">
                     {[
-                      ["bookingsCount", "128"],
-                      ["customers", "84"],
-                      ["upcoming", "24"],
-                    ].map(([label, value]) => (
+                      ["bookingsCount", "128", "border-t-indigo-500", "text-indigo-600"],
+                      ["customers", "84", "border-t-violet-500", "text-violet-600"],
+                      ["upcoming", "24", "border-t-amber-400", "text-amber-600"],
+                    ].map(([label, value, border, color]) => (
                       <div
                         key={label}
-                        className="rounded-xl border border-gray-200 bg-white p-5"
+                        className={`rounded-xl border border-t-4 border-gray-200 bg-white p-5 ${border}`}
                       >
                         <p className="text-sm text-gray-500">
                           {t(
@@ -227,7 +237,7 @@ export default async function HomePage({
                           )}
                         </p>
 
-                        <p className="mt-2 text-2xl font-bold">
+                        <p className={`mt-2 text-2xl font-bold ${color}`}>
                           {value}
                         </p>
                       </div>
@@ -236,13 +246,18 @@ export default async function HomePage({
 
                   <div className="mt-6 rounded-xl border border-gray-200 bg-white p-5">
                     <div className="space-y-4">
-                      {[1, 2, 3, 4].map((item) => (
+                      {[
+                        [1, "bg-indigo-100", "bg-indigo-200"],
+                        [2, "bg-violet-100", "bg-violet-200"],
+                        [3, "bg-amber-100", "bg-amber-200"],
+                        [4, "bg-emerald-100", "bg-emerald-200"],
+                      ].map(([item, avatar, pill]) => (
                         <div
                           key={item}
                           className="flex items-center justify-between border-b border-gray-100 pb-4 last:border-0 last:pb-0"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="h-9 w-9 rounded-full bg-gray-200" />
+                            <div className={`h-9 w-9 rounded-full ${avatar}`} />
 
                             <div>
                               <div className="h-3 w-28 rounded bg-gray-200" />
@@ -250,7 +265,7 @@ export default async function HomePage({
                             </div>
                           </div>
 
-                          <div className="h-3 w-16 rounded bg-gray-100" />
+                          <div className={`h-3 w-16 rounded ${pill}`} />
                         </div>
                       ))}
                     </div>
@@ -268,7 +283,7 @@ export default async function HomePage({
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
               {t("features.eyebrow")}
             </p>
 
@@ -286,6 +301,7 @@ export default async function HomePage({
               <Feature
                 key={feature.key}
                 icon={feature.icon}
+                tone={feature.tone}
                 title={t(
                   `features.items.${feature.key}.title`
                 )}
@@ -333,7 +349,7 @@ export default async function HomePage({
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
               {t("pricing.eyebrow")}
             </p>
 
@@ -351,18 +367,18 @@ export default async function HomePage({
       </section>
 
       <section className="px-6 pb-24 lg:px-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gray-900 px-6 py-20 text-center sm:px-12">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-indigo-600 to-violet-700 px-6 py-20 text-center sm:px-12">
           <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {t("cta.title")}
           </h2>
 
-          <p className="mx-auto mt-4 max-w-xl text-lg text-gray-300">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-indigo-100">
             {t("cta.description")}
           </p>
 
           <Link
             href={`/${lang}/auth/register`}
-            className="mt-8 inline-flex rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-gray-900 transition hover:bg-gray-100"
+            className="mt-8 inline-flex rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-indigo-700 shadow-lg transition hover:bg-indigo-50"
           >
             {t("cta.button")}
           </Link>
@@ -398,14 +414,16 @@ function Feature({
   title,
   description,
   icon,
+  tone,
 }: {
   title: string;
   description: string;
   icon: string;
+  tone: string;
 }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gray-100 text-xl">
+    <div className="rounded-2xl border border-gray-200 bg-white p-7 transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg">
+      <div className={`flex h-11 w-11 items-center justify-center rounded-xl text-xl ${tone}`}>
         {icon}
       </div>
 
@@ -429,7 +447,7 @@ function Step({
 }) {
   return (
     <div className="text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-900 text-sm font-bold text-white">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white shadow-lg shadow-indigo-500/25">
         {number}
       </div>
 

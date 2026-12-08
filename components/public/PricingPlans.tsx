@@ -60,7 +60,10 @@ export default function PricingPlans({ lang }: { lang: string }) {
   }, [lang]);
 
   return (
-        <div className="mx-auto mt-16 grid max-w-6xl gap-8 lg:grid-cols-3">
+        <div
+          className="mx-auto mt-16 flex max-w-6xl snap-x gap-6 overflow-x-auto px-1 pb-4 pt-4 lg:grid lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] lg:overflow-visible"
+          style={{ "--cols": Math.max(plans.length, 1) } as React.CSSProperties}
+        >
           {plans.map((plan) => {
             const price = plan.price.amount / 100;
             const highlighted = plan.slug === "pro";
@@ -72,13 +75,13 @@ export default function PricingPlans({ lang }: { lang: string }) {
             return (
               <div
                 key={plan.id}
-                className={`relative flex flex-col rounded-2xl border bg-white p-8 ${highlighted
-                    ? "border-gray-900 shadow-xl"
+                className={`relative flex min-w-[82%] snap-center flex-col rounded-2xl border bg-white p-8 sm:min-w-[45%] lg:min-w-0 ${highlighted
+                    ? "border-indigo-600 shadow-xl shadow-indigo-500/10"
                     : "border-gray-200"
                   }`}
               >
                 {highlighted && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gray-900 px-4 py-1 text-xs font-semibold text-white">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-1 text-xs font-semibold text-amber-950">
                     {t("pricing.mostPopular")}
                   </div>
                 )}
@@ -107,7 +110,7 @@ export default function PricingPlans({ lang }: { lang: string }) {
                 <Link
                   href={`/${lang}/auth/register`}
                   className={`mt-8 rounded-xl px-5 py-3 text-center text-sm font-semibold transition ${highlighted
-                      ? "bg-gray-900 text-white hover:bg-gray-800"
+                      ? "bg-indigo-600 text-white hover:bg-indigo-700"
                       : "border border-gray-200 text-gray-700 hover:bg-gray-50"
                     }`}
                 >
