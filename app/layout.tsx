@@ -10,6 +10,7 @@ import { LoadingProvider } from "@/components/providers/LoadingProvider";
 import { ConfigOptionsProvider } from "@/components/providers/ConfigOptionsProvider";
 
 import ErrorReporter from "./error-reporter";
+import VisitTracker from "./visit-tracker";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -54,6 +55,7 @@ export default async function LangLayout({
     >
       <body className="flex min-h-full flex-col">
         <ErrorReporter />
+        <VisitTracker />
         <NextIntlClientProvider
           key={lang}
           locale={lang}
