@@ -1,3 +1,4 @@
+import { blogSitemapEntries } from "./blog/_lib/sitemap";
 import type { MetadataRoute } from "next";
 
 import { locales } from "@/i18n/locales";
@@ -8,7 +9,7 @@ export const dynamic = "force-static";
 const pages = ["", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.flatMap((page) =>
+  const pages_ = pages.flatMap((page) =>
     locales.map((lang) => ({
       url: `${siteUrl}/${lang}${page}/`,
       alternates: {
@@ -16,4 +17,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
+  return [...pages_, ...blogSitemapEntries()];
 }

@@ -1,6 +1,8 @@
 "use client";
 
-import { apiUrl } from "@/lib/api";
+import { useState } from "react";
+import { apiFetch, apiUrl } from "@/lib/api";
+import { isNativeApp, nativeGoogleCredential } from "@/lib/nativeGoogle";
 
 type Props = {
     lang: string;
@@ -11,7 +13,41 @@ export default function GoogleLoginButton({
     lang,
     label,
 }: Props) {
+    const [error, setError] = useState<string | null>(null);
+
+    /** The redirect flow does not work in the Android WebView: sign in natively and exchange the ID token. */
+    async function handleNativeLogin() {
+        setError(null);
+        try {
+            const credential = await nativeGoogleCredential(
+                process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "",
+            );
+            const response = await apiFetch("auth/google/native", {
+                method: "POST",
+                auth: false,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ credential, locale: lang }),
+            });
+
+            if (!response.ok) {
+                throw new Error("Google sign-in failed.");
+            }
+
+            const data: { token: string } = await response.json();
+            localStorage.setItem("token", data.token);
+            window.location.replace(`/${lang}/dashboard/`);
+        } catch (e) {
+            const message = (e as Error)?.message ?? "";
+            if (!/cancel/i.test(message)) setError(message || "Google sign-in failed.");
+        }
+    }
+
     function handleGoogleLogin() {
+        if (isNativeApp()) {
+            void handleNativeLogin();
+            return;
+        }
+
         const url = new URL(
             apiUrl("auth/google/redirect"),
         );
@@ -22,6 +58,7 @@ export default function GoogleLoginButton({
     }
 
     return (
+        <>
         <button
             type="button"
             onClick={handleGoogleLogin}
@@ -53,5 +90,7 @@ export default function GoogleLoginButton({
 
             {label}
         </button>
+        {error && <p className="mt-3 text-center text-sm text-red-600">{error}</p>}
+        </>
     );
 }

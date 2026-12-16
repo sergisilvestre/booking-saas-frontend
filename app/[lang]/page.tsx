@@ -394,6 +394,10 @@ export default async function HomePage({
               {t("footer.privacy")}
             </Link>
 
+            <a href={`/blog/${lang}/`} className="hover:text-gray-900">
+              Blog
+            </a>
+
             <Link href={`/${lang}/aviso-legal`} className="hover:text-gray-900">
               {t("footer.legal")}
             </Link>
