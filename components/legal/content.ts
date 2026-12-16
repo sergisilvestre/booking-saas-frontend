@@ -240,6 +240,7 @@ function privacy(site: LegalSite, l: LegalLocale): LegalDocument {
                             : ["Si nos escribes, tu nombre, tu correo electrónico y el contenido de tu mensaje."]),
                         "Datos técnicos: dirección IP, tipo de navegador y registros del servidor, por seguridad y para el funcionamiento del sitio.",
                         "Si aceptas las cookies de analítica, datos de navegación (páginas visitadas, dispositivo y ubicación aproximada) a través de Google Tag Manager.",
+                        "Contador anónimo de visitas: por cada página vista guardamos solo el día, la ruta y el país. Tu dirección IP se usa únicamente en memoria para deducir el país y no se almacena. No se usan cookies ni se te identifica.",
                     ],
                 },
                 {
@@ -249,6 +250,7 @@ function privacy(site: LegalSite, l: LegalLocale): LegalDocument {
                             ? "Para prestarte el servicio, gestionar tu cuenta y enviarte los correos necesarios (ejecución del contrato)."
                             : "Para responder a tus consultas (tu consentimiento y aplicación de medidas precontractuales).",
                         "Para mantener el sitio seguro y prevenir abusos (interés legítimo).",
+                        "Para contar visitas de forma agregada y anónima (interés legítimo).",
                         "Para medir el uso del sitio y mejorarlo, solo si aceptas las cookies de analítica (consentimiento, que puedes retirar en cualquier momento).",
                         "Para cumplir obligaciones legales, como las fiscales.",
                     ],
@@ -299,6 +301,7 @@ function privacy(site: LegalSite, l: LegalLocale): LegalDocument {
                             : ["Si ens escrius, el teu nom, el teu correu electrònic i el contingut del missatge."]),
                         "Dades tècniques: adreça IP, tipus de navegador i registres del servidor, per seguretat i per al funcionament del lloc.",
                         "Si acceptes les galetes d'analítica, dades de navegació (pàgines visitades, dispositiu i ubicació aproximada) mitjançant Google Tag Manager.",
+                        "Comptador anònim de visites: per cada pàgina vista desem només el dia, la ruta i el país. La teva adreça IP s'usa només en memòria per deduir el país i no es desa. No s'usen galetes ni se t'identifica.",
                     ],
                 },
                 {
@@ -308,6 +311,7 @@ function privacy(site: LegalSite, l: LegalLocale): LegalDocument {
                             ? "Per prestar-te el servei, gestionar el teu compte i enviar-te els correus necessaris (execució del contracte)."
                             : "Per respondre les teves consultes (el teu consentiment i aplicació de mesures precontractuals).",
                         "Per mantenir el lloc segur i prevenir abusos (interès legítim).",
+                        "Per comptar visites de forma agregada i anònima (interès legítim).",
                         "Per mesurar l'ús del lloc i millorar-lo, només si acceptes les galetes d'analítica (consentiment, que pots retirar en qualsevol moment).",
                         "Per complir obligacions legals, com les fiscals.",
                     ],
@@ -358,6 +362,7 @@ function privacy(site: LegalSite, l: LegalLocale): LegalDocument {
                             : ["If you write to us, your name, email address and the content of your message."]),
                         "Technical data: IP address, browser type and server logs, for security and to run the site.",
                         "If you accept analytics cookies, browsing data (pages visited, device and approximate location) through Google Tag Manager.",
+                        "Anonymous visit counter: for each page view we store only the day, the path and the country. Your IP address is used in memory only to infer the country and is never stored. No cookies are used and you are not identified.",
                     ],
                 },
                 {
@@ -367,6 +372,7 @@ function privacy(site: LegalSite, l: LegalLocale): LegalDocument {
                             ? "To provide the service, manage your account and send you the necessary emails (performance of a contract)."
                             : "To answer your enquiries (your consent and pre-contractual steps).",
                         "To keep the site secure and prevent abuse (legitimate interest).",
+                        "To count visits in an aggregated, anonymous way (legitimate interest).",
                         "To measure and improve how the site is used, only if you accept analytics cookies (consent, which you can withdraw at any time).",
                         "To meet legal obligations such as tax rules.",
                     ],
