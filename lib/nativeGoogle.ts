@@ -15,7 +15,7 @@ export async function nativeGoogleCredential(webClientId: string): Promise<strin
     await SocialLogin.initialize({ google: { webClientId } });
     initializedFor = webClientId;
   }
-  const res = await SocialLogin.login({ provider: "google", options: { scopes: ["email", "profile"] } });
+  const res = await SocialLogin.login({ provider: "google", options: {} });
   const result = res.result as { idToken?: string | null };
   if (!result.idToken) throw new Error("Google did not return an ID token.");
   return result.idToken;
