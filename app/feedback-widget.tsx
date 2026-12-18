@@ -46,7 +46,6 @@ export default function FeedbackWidget() {
   const firstField = useRef<HTMLSelectElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => setLang(detectLang()), [open]);
   useEffect(() => {
     if (!open) return;
     firstField.current?.focus();
@@ -101,7 +100,10 @@ export default function FeedbackWidget() {
         .fbw-note{margin:10px 0 0;font-size:12px;color:#4b5563}.fbw-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
         @media (prefers-color-scheme:dark){.fbw-box{background:#1f2937;color:#f3f4f6}.fbw-box :is(select,textarea,input){background:#111827;color:#f3f4f6;border-color:#6b7280}.fbw-box button{background:#1f2937;color:#f3f4f6;border-color:#6b7280}.fbw-note{color:#9ca3af}}
       `}</style>
-      <button ref={opener} type="button" className="fbw-btn" onClick={() => setOpen(true)} aria-haspopup="dialog">{t.open}</button>
+      <button ref={opener} type="button" className="fbw-btn" onClick={() => {
+        setLang(detectLang());
+        setOpen(true);
+      }} aria-haspopup="dialog">{t.open}</button>
       {open && (
         <div className="fbw-back" onMouseDown={(e) => e.target === e.currentTarget && close()}>
           <div className="fbw-box" role="dialog" aria-modal="true" aria-labelledby={`${uid}-t`}>
