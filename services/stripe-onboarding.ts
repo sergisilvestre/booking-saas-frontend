@@ -32,3 +32,17 @@ export async function createStripeOnboardingSession(
 
   return data.url;
 }
+
+/**
+ * Asks the backend to pull the Stripe account state right away, used when the
+ * owner comes back from the Stripe onboarding.
+ */
+export async function syncStripeAccount(): Promise<void> {
+  const response = await apiFetch("organization/organization/stripe/sync", {
+    method: "POST",
+  });
+
+  if (!response.ok) {
+    throw new Error("Unable to refresh the Stripe account.");
+  }
+}

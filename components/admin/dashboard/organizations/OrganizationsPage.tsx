@@ -1,465 +1,242 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  Loader2,
-  Mail,
-  MapPin,
-  Phone,
-  Globe,
-  Clock,
-  Search,
-  X,
-} from "lucide-react";
-import { useRouter } from "next/navigation";
+import { Plus, Search } from "lucide-react";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { adminFetch, shortDate } from "@/lib/adminFetch";
 
-type Organization = {
+type Org = {
   id: string;
   name: string;
   slug: string;
-  role: string;
-  timezone?: string;
-  email?: string;
-  phone?: string;
-  website?: string;
-  address?: string;
+  isActive: boolean;
+  createdAt: string;
+  owner: { name: string; email: string } | null;
+  counts: { members: number; customers: number; bookings: number };
+  billing: { state: string; plan: string | null; trialDaysLeft?: number };
 };
 
-const organizationTabs = [
-  {
-    label: "Customers",
-    path: "customers",
-  },
-  {
-    label: "Payments",
-    path: "payments",
-  },
-  {
-    label: "Bookings",
-    path: "bookings",
-  },
-  {
-    label: "Availability",
-    path: "availability",
-  },
-  {
-    label: "Members",
-    path: "members",
-  },
-];
+const STATES = ["", "trial", "active", "expired", "inactive"];
+const stateStyle: Record<string, string> = {
+  active: "bg-green-50 text-green-700",
+  trial: "bg-blue-50 text-blue-700",
+  expired: "bg-amber-50 text-amber-700",
+  inactive: "bg-gray-100 text-gray-600",
+};
 
 export function OrganizationsPage() {
-  const router = useRouter();
-
-  const [organizations, setOrganizations] = useState<Organization[]>([]);
-  const [selectedOrganization, setSelectedOrganization] =
-    useState<Organization | null>(null);
-
+  const [orgs, setOrgs] = useState<Org[]>([]);
+  const [total, setTotal] = useState(0);
   const [search, setSearch] = useState("");
+  const [state, setState] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
-    const loadOrganizations = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+    const timer = setTimeout(() => {
+      const qs = new URLSearchParams({ per_page: "100" });
+      if (search.trim()) qs.set("search", search.trim());
+      if (state) qs.set("state", state);
+      adminFetch<{ data: Org[]; meta: { total: number } }>(`/organization?${qs}`)
+        .then((r) => {
+          setOrgs(r.data);
+          setTotal(r.meta.total);
+          setError(null);
+        })
+        .catch((e: Error) => setError(e.message))
+        .finally(() => setLoading(false));
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [search, state, reload]);
 
-        if (!apiUrl) {
-          throw new Error("NEXT_PUBLIC_API_URL is not configured");
-        }
+  const refresh = useCallback(() => setReload((n) => n + 1), []);
 
-        const response = await fetch(
-          `${apiUrl}/api/admin/organization`,
-          {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error("Unable to load organizations");
-        }
-
-        const result = await response.json();
-
-        setOrganizations(
-          Array.isArray(result)
-            ? result
-            : result.data ?? []
-        );
-      } catch {
-        setError("Unable to load your organizations.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadOrganizations();
-  }, []);
-
-  const filteredOrganizations = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    if (!query) {
-      return organizations;
+  const act = async (fn: () => Promise<unknown>) => {
+    try {
+      await fn();
+      refresh();
+    } catch (e) {
+      setError((e as Error).message);
     }
-
-    return organizations.filter((organization) => {
-      return (
-        organization.name.toLowerCase().includes(query) ||
-        organization.slug.toLowerCase().includes(query)
-      );
-    });
-  }, [organizations, search]);
-
-  const selectOrganization = (
-    organization: Organization
-  ) => {
-    setSelectedOrganization(organization);
   };
 
-  const openDashboard = () => {
-    if (!selectedOrganization) {
-      return;
-    }
-
-    localStorage.setItem(
-      "organization_id",
-      selectedOrganization.id
-    );
-
-    router.push(
-      `/admin/organizations/${selectedOrganization.id}`
-    );
+  const grant = (o: Org) => {
+    const plan = window.prompt("Plan to grant (basic / pro), or empty to remove the manual plan:", o.billing.plan ?? "pro");
+    if (plan === null) return;
+    act(() => adminFetch(`/organization/${o.id}/access`, { method: "PUT", body: { plan: plan.trim() || null } }));
   };
 
-  const openTab = (path: string) => {
-    if (!selectedOrganization) {
-      return;
-    }
-
-    const organizationId = selectedOrganization.id;
-
-    localStorage.setItem(
-      "organization_id",
-      organizationId
-    );
-
-    router.push(
-      `/admin/organizations/${organizationId}/${path}`
-    );
+  const extendTrial = (o: Org) => {
+    const days = Number(window.prompt("Extend the trial by how many days from today?", "14"));
+    if (!days || days < 1) return;
+    const until = new Date(Date.now() + days * 86_400_000).toISOString();
+    act(() => adminFetch(`/organization/${o.id}/access`, { method: "PUT", body: { trial_ends_at: until } }));
   };
 
-  const clearSearch = () => {
-    setSearch("");
+  const remove = (o: Org) => {
+    const confirm = window.prompt(`This permanently deletes "${o.name}" and all its data.\nType its slug (${o.slug}) to confirm:`);
+    if (confirm !== o.slug) return;
+    act(() => adminFetch(`/organization/${o.id}`, { method: "DELETE", body: { confirm } }));
   };
 
-  if (loading) {
-    return (
-      <main className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-gray-500" />
-      </main>
-    );
-  }
-
-  if (selectedOrganization) {
-    return (
-      <main className="min-h-screen bg-gray-50 px-4 py-12">
-        <div className="mx-auto max-w-3xl">
-
-          <button
-            type="button"
-            onClick={() => setSelectedOrganization(null)}
-            className="mb-8 flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-gray-900"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to organizations
-          </button>
-
-          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-
-            {/* Organization header */}
-            <div className="border-b border-gray-200 px-6 py-8">
-              <div className="flex items-start gap-4">
-
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gray-100">
-                  <Building2 className="h-7 w-7 text-gray-600" />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-3">
-                    <h1 className="text-xl font-semibold text-gray-900">
-                      {selectedOrganization.name}
-                    </h1>
-
-                    {selectedOrganization.role && (
-                      <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium capitalize text-gray-600">
-                        {selectedOrganization.role}
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    {selectedOrganization.slug}
-                  </p>
-                </div>
-
-              </div>
-            </div>
-
-            {/* Organization tabs */}
-            <div className="border-b border-gray-200 px-6">
-              <nav className="flex gap-6 overflow-x-auto">
-                {organizationTabs.map((tab) => (
-                  <button
-                    key={tab.path}
-                    type="button"
-                    onClick={() => openTab(tab.path)}
-                    className="whitespace-nowrap border-b-2 border-transparent px-1 py-4 text-sm font-medium text-gray-500 transition hover:border-gray-900 hover:text-gray-900"
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </nav>
-            </div>
-
-            {/* Organization information */}
-            <div className="divide-y divide-gray-100">
-
-              {selectedOrganization.email && (
-                <div className="flex items-center gap-4 px-6 py-4">
-                  <Mail className="h-5 w-5 text-gray-400" />
-
-                  <div>
-                    <p className="text-xs text-gray-500">
-                      Email
-                    </p>
-
-                    <p className="mt-1 text-sm text-gray-900">
-                      {selectedOrganization.email}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {selectedOrganization.phone && (
-                <div className="flex items-center gap-4 px-6 py-4">
-                  <Phone className="h-5 w-5 text-gray-400" />
-
-                  <div>
-                    <p className="text-xs text-gray-500">
-                      Phone
-                    </p>
-
-                    <p className="mt-1 text-sm text-gray-900">
-                      {selectedOrganization.phone}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {selectedOrganization.website && (
-                <div className="flex items-center gap-4 px-6 py-4">
-                  <Globe className="h-5 w-5 text-gray-400" />
-
-                  <div>
-                    <p className="text-xs text-gray-500">
-                      Website
-                    </p>
-
-                    <p className="mt-1 text-sm text-gray-900">
-                      {selectedOrganization.website}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {selectedOrganization.address && (
-                <div className="flex items-center gap-4 px-6 py-4">
-                  <MapPin className="h-5 w-5 text-gray-400" />
-
-                  <div>
-                    <p className="text-xs text-gray-500">
-                      Address
-                    </p>
-
-                    <p className="mt-1 text-sm text-gray-900">
-                      {selectedOrganization.address}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {selectedOrganization.timezone && (
-                <div className="flex items-center gap-4 px-6 py-4">
-                  <Clock className="h-5 w-5 text-gray-400" />
-
-                  <div>
-                    <p className="text-xs text-gray-500">
-                      Timezone
-                    </p>
-
-                    <p className="mt-1 text-sm text-gray-900">
-                      {selectedOrganization.timezone}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-            </div>
-
-            {/* Dashboard button */}
-            <div className="border-t border-gray-200 bg-gray-50 px-6 py-5">
-              <button
-                type="button"
-                onClick={openDashboard}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800"
-              >
-                Open dashboard
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-          </div>
-        </div>
-      </main>
-    );
-  }
+  const btn = "rounded-md border border-gray-200 px-2 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50";
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-12">
-      <div className="mx-auto max-w-2xl">
-
-        {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">
-            Your organizations
-          </h1>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Select an organization to continue.
-          </p>
+    <div>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Organizations</h1>
+          <p className="mt-1 text-sm text-gray-500">{total} in total.</p>
         </div>
-
-        {error && (
-          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </div>
-        )}
-
-        {/* Search */}
-        {organizations.length > 0 && (
-          <div className="mb-6">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-
-              <input
-                type="search"
-                value={search}
-                onChange={(event) =>
-                  setSearch(event.target.value)
-                }
-                placeholder="Search organizations..."
-                className="h-11 w-full rounded-xl border border-gray-200 bg-white pl-10 pr-10 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
-              />
-
-              {search && (
-                <button
-                  type="button"
-                  onClick={clearSearch}
-                  aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-900"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Empty state */}
-        {organizations.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center">
-            <Building2 className="mx-auto h-10 w-10 text-gray-400" />
-
-            <h2 className="mt-4 text-base font-medium text-gray-900">
-              No organizations
-            </h2>
-
-            <p className="mt-2 text-sm text-gray-500">
-              You don't belong to any organization yet.
-            </p>
-          </div>
-
-        ) : filteredOrganizations.length === 0 ? (
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center">
-            <Search className="mx-auto h-10 w-10 text-gray-400" />
-
-            <h2 className="mt-4 text-base font-medium text-gray-900">
-              No organizations found
-            </h2>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Try searching with another organization name or slug.
-            </p>
-
-            <button
-              type="button"
-              onClick={clearSearch}
-              className="mt-5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
-            >
-              Clear search
-            </button>
-          </div>
-
-        ) : (
-
-          <div className="space-y-3">
-            {filteredOrganizations.map((organization) => (
-              <button
-                key={organization.id}
-                type="button"
-                onClick={() =>
-                  selectOrganization(organization)
-                }
-                className="group flex w-full items-center gap-4 rounded-xl border border-gray-200 bg-white p-5 text-left transition hover:border-gray-300 hover:shadow-sm"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gray-100">
-                  <Building2 className="h-5 w-5 text-gray-600" />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-sm font-semibold text-gray-900">
-                    {organization.name}
-                  </h2>
-
-                  <p className="mt-1 truncate text-xs text-gray-500">
-                    {organization.slug}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  {organization.role && (
-                    <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium capitalize text-gray-600">
-                      {organization.role}
-                    </span>
-                  )}
-
-                  <ArrowRight className="h-4 w-4 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-gray-900" />
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
-
+        <button
+          type="button"
+          onClick={() => setCreating(true)}
+          className="flex items-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
+        >
+          <Plus className="h-4 w-4" /> New organization
+        </button>
       </div>
-    </main>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        <div className="relative">
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search name or slug…"
+            className="w-64 rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm"
+          />
+        </div>
+        <select value={state} onChange={(e) => setState(e.target.value)} className="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+          {STATES.map((s) => (
+            <option key={s} value={s}>
+              {s || "All states"}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-gray-200 text-xs uppercase text-gray-500">
+            <tr>
+              {["Organization", "Owner", "State", "Plan", "Bookings", "Created", ""].map((h) => (
+                <th key={h} className="px-4 py-3 font-medium">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            {orgs.map((o) => (
+              <tr key={o.id}>
+                <td className="px-4 py-3">
+                  <Link href={`/admin/organizations/${o.id}`} className="font-medium text-gray-900 hover:underline">
+                    {o.name}
+                  </Link>
+                  <p className="text-xs text-gray-500">{o.slug}</p>
+                </td>
+                <td className="px-4 py-3 text-gray-700">{o.owner?.email ?? "—"}</td>
+                <td className="px-4 py-3">
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${stateStyle[o.billing.state] ?? "bg-gray-100 text-gray-600"}`}>
+                    {o.billing.state}
+                    {o.billing.state === "trial" && o.billing.trialDaysLeft !== undefined ? ` · ${o.billing.trialDaysLeft}d` : ""}
+                  </span>
+                </td>
+                <td className="px-4 py-3 capitalize text-gray-700">{o.billing.plan ?? "—"}</td>
+                <td className="px-4 py-3 text-gray-700">{o.counts.bookings}</td>
+                <td className="px-4 py-3 text-gray-700">{shortDate(o.createdAt)}</td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap justify-end gap-1.5">
+                    <button className={btn} onClick={() => grant(o)}>
+                      Plan
+                    </button>
+                    <button className={btn} onClick={() => extendTrial(o)}>
+                      Trial
+                    </button>
+                    <button className={btn} onClick={() => act(() => adminFetch(`/organization/${o.id}/${o.isActive ? "deactivate" : "activate"}`, { method: "POST" }))}>
+                      {o.isActive ? "Deactivate" : "Activate"}
+                    </button>
+                    <button className={`${btn} text-red-600`} onClick={() => remove(o)}>
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {!loading && orgs.length === 0 && (
+              <tr>
+                <td colSpan={7} className="px-4 py-10 text-center text-gray-500">
+                  No organizations found.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {creating && <CreateModal onClose={() => setCreating(false)} onCreated={() => (setCreating(false), refresh())} />}
+    </div>
+  );
+}
+
+function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
+  const [form, setForm] = useState({ name: "", slug: "", owner_email: "", owner_name: "", timezone: "Europe/Madrid" });
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value });
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      await adminFetch("/organization", { method: "POST", body: form });
+      onCreated();
+    } catch (err) {
+      setError((err as Error).message);
+      setSaving(false);
+    }
+  };
+
+  const input = "mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm";
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <form onSubmit={submit} className="w-full max-w-md space-y-3 rounded-2xl bg-white p-6 shadow-xl">
+        <h2 className="text-lg font-semibold text-gray-900">New organization</h2>
+        <label className="block text-sm text-gray-700">
+          Name
+          <input required value={form.name} onChange={set("name")} className={input} />
+        </label>
+        <label className="block text-sm text-gray-700">
+          Slug
+          <input required value={form.slug} onChange={set("slug")} className={input} placeholder="my-business" />
+        </label>
+        <label className="block text-sm text-gray-700">
+          Owner email
+          <input required type="email" value={form.owner_email} onChange={set("owner_email")} className={input} />
+        </label>
+        <label className="block text-sm text-gray-700">
+          Owner name
+          <input value={form.owner_name} onChange={set("owner_name")} className={input} />
+        </label>
+        <label className="block text-sm text-gray-700">
+          Time zone
+          <input required value={form.timezone} onChange={set("timezone")} className={input} />
+        </label>
+        {error && <p className="rounded-lg bg-red-50 p-2 text-sm text-red-700">{error}</p>}
+        <div className="flex justify-end gap-2 pt-2">
+          <button type="button" onClick={onClose} className="rounded-lg border px-4 py-2 text-sm">
+            Cancel
+          </button>
+          <button disabled={saving} className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
+            Create
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }
